@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://cp05y823ivoqx" path="res://Inventario.gd" id="2_qfb3k"]
 [ext_resource type="Script" uid="uid://67g8ul8ywidy" path="res://golpe.gd" id="3_2401m"]
 [ext_resource type="PackedScene" uid="uid://dbxojkr0k7vsg" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/effects/hit/vfx_hit_01.tscn" id="4_e1cpc"]
-[ext_resource type="Script" uid="uid://g76pliv8lo3r" path="res://interactuar.gd" id="4_om665"]
 [ext_resource type="Script" uid="uid://dasg24n6trd5e" path="res://salud.gd" id="5_alsn3"]
 [ext_resource type="PackedScene" uid="uid://dp6fn641cy82u" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_01.tscn" id="5_hcmpx"]
 [ext_resource type="PackedScene" uid="uid://dsbj3443hx0xe" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_02.tscn" id="6_7n6cs"]
@@ -26,8 +25,13 @@
 [ext_resource type="AnimationLibrary" uid="uid://vs78i44phd4t" path="res://Animaciones y Personajes/Inverted Double Kick To Kip Up.fbx" id="16_hcmpx"]
 [ext_resource type="PackedScene" path="res://addons/emberset/effects/shield/bubble_shock.tscn" id="18_om665"]
 [ext_resource type="AnimationLibrary" uid="uid://dgdw4i7yhajk3" path="res://Animaciones y Personajes/Flying Back Death.fbx" id="19_beodc"]
+[ext_resource type="AnimationLibrary" uid="uid://d20avk0pslg0t" path="res://Animaciones y Personajes/Standing 1H Magic Attack 01.fbx" id="22_urusy"]
 [ext_resource type="AnimationLibrary" uid="uid://ca5d54otvjbfo" path="res://Animaciones y Personajes/Running (1).fbx" id="23_8usrc"]
+[ext_resource type="AnimationLibrary" uid="uid://gn6g6505en0s" path="res://Animaciones y Personajes/Standing 2H Magic Attack 02.fbx" id="23_aeqki"]
 [ext_resource type="AnimationLibrary" uid="uid://bs8vbtgkeweiq" path="res://Animaciones y Personajes/Getting Up (1).fbx" id="23_e1cpc"]
+[ext_resource type="AnimationLibrary" uid="uid://4w5aaqbyg0ej" path="res://Animaciones y Personajes/Standing 2H Magic Attack 04.fbx" id="24_1m3ex"]
+[ext_resource type="Script" uid="uid://cqiqofyc2arxq" path="res://hechizo.gd" id="31_urusy"]
+[ext_resource type="PackedScene" uid="uid://2ccsh0hflypr" path="res://proyectil.tscn" id="32_aeqki"]
 
 [sub_resource type="CapsuleShape3D" id="Capsula"]
 radius = 0.35
@@ -82,9 +86,6 @@ shape = SubResource("Capsula")
 script = ExtResource("3_2401m")
 efectos = Array[PackedScene]([ExtResource("4_e1cpc"), ExtResource("4_e1cpc"), ExtResource("4_e1cpc"), ExtResource("5_hcmpx"), ExtResource("6_7n6cs")])
 
-[node name="Interactuar" type="Node" parent="." unique_id=2142661175]
-script = ExtResource("4_om665")
-
 [node name="Salud" type="Node" parent="." unique_id=1294984891]
 script = ExtResource("5_alsn3")
 vida = 200
@@ -110,7 +111,7 @@ autoplay = false
 [node name="Modelo" parent="." unique_id=156573713 instance=ExtResource("8_de35w")]
 transform = Transform3D(-1.2, 0, 1.8119498e-07, 0, 1.2, 0, -1.8119498e-07, 0, -1.2, 0, 0, 0)
 
-[node name="GeneralSkeleton" parent="Modelo" index="0" unique_id=1627710821]
+[node name="GeneralSkeleton" parent="Modelo" index="0" unique_id=228703063]
 bones/0/position = Vector3(8.1971324e-05, 0.8976094, -0.0062945588)
 bones/0/rotation = Quaternion(1.7196273e-05, 3.489039e-05, -0.0009087252, 0.9999996)
 bones/1/rotation = Quaternion(-1.719594e-05, -3.4890298e-05, 0.00090872525, 0.9999996)
@@ -141,10 +142,10 @@ bones/36/rotation = Quaternion(4.2585983e-05, 0.061470754, 0.99810266, -0.003538
 bones/37/rotation = Quaternion(0.00017747654, 0.99221754, -0.124514215, 0.0007481385)
 bones/38/rotation = Quaternion(-0.0025237007, 0.6609254, -0.7504469, 0.00083248905)
 
-[node name="mesh_0" parent="Modelo/GeneralSkeleton" index="0" unique_id=58060910]
+[node name="mesh_0" parent="Modelo/GeneralSkeleton" index="0" unique_id=323091210]
 surface_material_override/0 = SubResource("ShaderMaterial_mivf0")
 
-[node name="AnimationPlayer" parent="Modelo" index="1" unique_id=1154240301]
+[node name="AnimationPlayer" parent="Modelo" index="1" unique_id=1636750949]
 libraries/Bloqueo = ExtResource("8_2401m")
 libraries/CaminataTrasera = ExtResource("8_61rrn")
 libraries/Contra = ExtResource("16_hcmpx")
@@ -153,6 +154,9 @@ libraries/Golpe = ExtResource("9_beodc")
 libraries/Golpe2 = ExtResource("10_de35w")
 libraries/GolpeCabeza = ExtResource("12_mk36t")
 libraries/GolpeCuerpo = ExtResource("13_61rrn")
+libraries/Hechizo1 = ExtResource("22_urusy")
+libraries/Hechizo2 = ExtResource("23_aeqki")
+libraries/Hechizo3 = ExtResource("24_1m3ex")
 libraries/Idile = ExtResource("11_8usrc")
 libraries/Lateral = ExtResource("12_ylqgm")
 libraries/Levantarse = ExtResource("23_e1cpc")
@@ -160,5 +164,11 @@ libraries/Patada = ExtResource("13_e1cpc")
 libraries/Sprint = ExtResource("23_8usrc")
 libraries/Volar = ExtResource("19_beodc")
 libraries/Walk = ExtResource("15_7n6cs")
+
+[node name="Hechizo" type="Node" parent="." unique_id=1133856934]
+script = ExtResource("31_urusy")
+proyectil = ExtResource("32_aeqki")
+escala = Array[float]([0.5, 0.5, 1.0])
+radio_golpe = Array[float]([0.25, 0.25, 0.5])
 
 [editable path="Modelo"]

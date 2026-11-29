@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://2ccsh0hflypr"]
+
+[ext_resource type="PackedScene" uid="uid://bjpdybxj6pn7q" path="res://assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_01.tscn" id="1_bg2bl"]
+[ext_resource type="Script" uid="uid://cysh3l5dehsf2" path="res://proyectil.gd" id="1_etydj"]
+[ext_resource type="PackedScene" uid="uid://dp6fn641cy82u" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/effects/impact/vfx_impact_01.tscn" id="2_oby6o"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_y7yyv"]
+
+[node name="Proyectil" type="Area3D" unique_id=272352029]
+collision_mask = 3
+script = ExtResource("1_etydj")
+impacto = ExtResource("2_oby6o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=903121267]
+shape = SubResource("SphereShape3D_y7yyv")
+
+[node name="Fuego" parent="." unique_id=1901863671 instance=ExtResource("1_bg2bl")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)

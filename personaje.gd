@@ -75,6 +75,7 @@ func _ready():
 	$Golpe.tecla += sufijo
 	$Inventario.tecla_1 += sufijo
 	$Inventario.tecla_2 += sufijo
+	$Hechizo.tecla += sufijo
 
 func _physics_process(delta):
 	velocity += get_gravity() * delta
