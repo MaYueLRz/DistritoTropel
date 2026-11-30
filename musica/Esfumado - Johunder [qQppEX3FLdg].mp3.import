@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b31ftc3cwvl2"
+path="res://.godot/imported/Esfumado - Johunder [qQppEX3FLdg].mp3-d486bb3fc632c005ea39663ef04d47d1.mp3str"
+
+[deps]
+
+source_file="res://musica/Esfumado - Johunder [qQppEX3FLdg].mp3"
+dest_files=["res://.godot/imported/Esfumado - Johunder [qQppEX3FLdg].mp3-d486bb3fc632c005ea39663ef04d47d1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

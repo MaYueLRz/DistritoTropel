@@ -1,24 +1,158 @@
 [gd_scene format=3 uid="uid://v0im501xc7jh"]
 
-[node name="Control" type="Control" unique_id=287638297]
+[ext_resource type="Script" uid="uid://dg0c5oihb3rc7" path="res://pantalla_de_inicio_del_juego.gd" id="1_c8bb7"]
+[ext_resource type="Texture2D" uid="uid://c2i4va1w8n4gb" path="res://Animaciones y Personajes/fondo_menu.png" id="1_e1swv"]
+[ext_resource type="FontFile" uid="uid://c0u24elkd4a8u" path="res://Anton-Regular.ttf" id="1_hujg1"]
+[ext_resource type="AudioStream" uid="uid://me6iv1h071sq" path="res://musica/Pasaporte Sello Morgue [IlzeJFftqoo].mp3" id="2_64m53"]
+[ext_resource type="Texture2D" uid="uid://bv1ydryv3wd8o" path="res://Animaciones y Personajes/logo_v2.png" id="2_c8bb7"]
+[ext_resource type="Texture2D" uid="uid://qi4vb7dr6qnj" path="res://Animaciones y Personajes/boton_rojo.png" id="2_erjo8"]
+[ext_resource type="Texture2D" uid="uid://c7h64kh1q67qt" path="res://Animaciones y Personajes/boton_amarillo.png" id="3_e1swv"]
+[ext_resource type="AudioStream" uid="uid://b31ftc3cwvl2" path="res://musica/Esfumado - Johunder [qQppEX3FLdg].mp3" id="3_uydlx"]
+[ext_resource type="Texture2D" uid="uid://idpo2a0tsrw0" path="res://Animaciones y Personajes/boton_azul.png" id="4_c8bb7"]
+[ext_resource type="AudioStream" uid="uid://bofb02lddl77e" path="res://musica/Desquicio - OscurO [ZLxT4motURg].mp3" id="4_s1ggx"]
+[ext_resource type="AudioStream" uid="uid://cyqydg6txdvic" path="res://musica/Crack Family - Insurgentes Ft. Engendros Del Pantano [uTfuFfP1WCQ].mp3" id="5_rlta6"]
+[ext_resource type="Texture2D" uid="uid://c63nd0rdb4h08" path="res://Animaciones y Personajes/boton_verde.png" id="5_u0j6k"]
+[ext_resource type="AudioStream" uid="uid://ccqmjgbfsm3uo" path="res://musica/3 PRODUCTO Y FAUNO __ el RedCode FT Las Ratas Cantoras __ CONNOR [0fZIbsAh-xQ].mp3" id="6_nfute"]
+[ext_resource type="AudioStream" uid="uid://daey7bgod5f86" path="res://musica/En La Aorta [p7wVLKQawAE].mp3" id="7_nftsc"]
+[ext_resource type="AudioStream" uid="uid://dkw21aml1slyk" path="res://musica/Los Novios de Sus Hermanas [Ss1V_J-zkrs].mp3" id="8_orm48"]
+[ext_resource type="AudioStream" uid="uid://uals5qub5soo" path="res://musica/Historia De Calle [NIaHfg-gJZ4].mp3" id="9_81o7t"]
+[ext_resource type="AudioStream" uid="uid://b7d2acyhqj17h" path="res://musica/mas que real.mp3" id="10_dc8ft"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_04kcf"]
+texture = ExtResource("2_erjo8")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fdb8t"]
+texture = ExtResource("3_e1swv")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m0ycr"]
+texture = ExtResource("4_c8bb7")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nrmli"]
+texture = ExtResource("5_u0j6k")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[node name="MenuPrincipal" type="Control" unique_id=287638297]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_c8bb7")
+Canciones = Array[AudioStream]([ExtResource("2_64m53"), ExtResource("3_uydlx"), ExtResource("4_s1ggx"), ExtResource("5_rlta6"), ExtResource("6_nfute"), ExtResource("7_nftsc"), ExtResource("8_orm48"), ExtResource("9_81o7t"), ExtResource("10_dc8ft")])
 
 [node name="Fondo" type="TextureRect" parent="." unique_id=569776416]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+texture = ExtResource("1_e1swv")
 
 [node name="Logo" type="TextureRect" parent="." unique_id=1011880141]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 341.0
+offset_top = 8.0
+offset_right = 811.0
+offset_bottom = 306.0
+texture = ExtResource("2_c8bb7")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="Botones" type="VBoxContainer" parent="." unique_id=608500468]
+layout_mode = 1
+offset_left = 432.0
+offset_top = 318.0
+offset_right = 792.0
+offset_bottom = 646.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Jugar" type="Button" parent="Botones" unique_id=44346871]
+custom_minimum_size = Vector2(360, 62)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hujg1")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_04kcf")
+text = "Jugar
+"
+
+[node name="Controles" type="Button" parent="Botones" unique_id=83435837]
+custom_minimum_size = Vector2(360, 62)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hujg1")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_fdb8t")
+text = "Controles
+"
+
+[node name="Creditos" type="Button" parent="Botones" unique_id=716832510]
+custom_minimum_size = Vector2(360, 62)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hujg1")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_m0ycr")
+text = "Creditos
+"
+
+[node name="Salir" type="Button" parent="Botones" unique_id=2144489464]
+custom_minimum_size = Vector2(360, 62)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hujg1")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_nrmli")
+text = "Salir"
+
+[node name="VentanaControles" type="ColorRect" parent="." unique_id=1093728782]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Letrero" type="TextureRect" parent="VentanaControles" unique_id=100474767]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Texto" type="TextureRect" parent="VentanaControles/Letrero" unique_id=2107203009]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Volver" type="Button" parent="VentanaControles/Letrero" unique_id=350087519]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="VentanaCreditos" type="ColorRect" parent="." unique_id=460770077]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Letrero" type="TextureRect" parent="VentanaCreditos" unique_id=1718674267]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Texto" type="TextureRect" parent="VentanaCreditos/Letrero" unique_id=775259814]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Volver" type="Button" parent="VentanaCreditos/Letrero" unique_id=1138824483]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=142326206]

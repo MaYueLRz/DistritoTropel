@@ -9,16 +9,16 @@ func _ready():
 	visible = false
 	for boton in $Fondo/Centro/Letrero/VBox.get_children():
 		if boton is Button:
-			# 1. Usar el estilo Normal en todos los estados
+			#Usar el estilo Normal en todos los estados
 			var estilo = boton.get_theme_stylebox("normal")
 			for estado in ["hover", "pressed", "hover_pressed", "disabled"]:
 				boton.add_theme_stylebox_override(estado, estilo)
 			boton.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-			# 2. Usar el mismo color de letra en todos los estados
+			# Usar el mismo color de letra en todos los estados
 			var color = boton.get_theme_color("font_color")
 			for c in ["font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 				boton.add_theme_color_override(c, color)
-			# 3. Animación al señalarlo
+			#  Animación al señalarlo
 			boton.focus_entered.connect(_resaltar.bind(boton, true))
 			boton.focus_exited.connect(_resaltar.bind(boton, false))
 			boton.mouse_entered.connect(boton.grab_focus)
@@ -55,8 +55,10 @@ func _on_boton_reiniciar_pressed():
 
 
 func _on_boton_localidad_pressed():
-	print("Aquí irá la selección de localidad")
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://seleccion_localidad.tscn")
 
 
 func _on_boton_salir_pressed():
-	get_tree().quit()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Pantalla de inicio del juego.tscn")

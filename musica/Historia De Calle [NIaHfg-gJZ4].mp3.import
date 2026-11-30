@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://uals5qub5soo"
+path="res://.godot/imported/Historia De Calle [NIaHfg-gJZ4].mp3-bec21d9a97352e6619c04bd7160b70ae.mp3str"
+
+[deps]
+
+source_file="res://musica/Historia De Calle [NIaHfg-gJZ4].mp3"
+dest_files=["res://.godot/imported/Historia De Calle [NIaHfg-gJZ4].mp3-bec21d9a97352e6619c04bd7160b70ae.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

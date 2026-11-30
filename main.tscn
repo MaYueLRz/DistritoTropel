@@ -6,24 +6,16 @@
 [ext_resource type="Script" uid="uid://ddudhcldqdykp" path="res://consumible.gd" id="2_yaehf"]
 [ext_resource type="PackedScene" uid="uid://cta6sleod1bvq" path="res://personaje1.tscn" id="4_cegan"]
 [ext_resource type="Script" uid="uid://bedyj56pipani" path="res://partida.gd" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cjbpq2tkdqkuo" path="res://menu_pausa.tscn" id="11_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://d3afiuwi2mwhi" path="res://Animaciones y Personajes/stacked_brick_wall_diff_2k.jpg" id="12_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://cie58inig4ibx" path="res://Animaciones y Personajes/imagen.jpeg" id="13_w48qg"]
 [ext_resource type="PackedScene" uid="uid://uwtbrr8ouen4" path="res://Animaciones y Personajes/Mall+2.glb" id="16_2cqfq"]
 [ext_resource type="Script" uid="uid://osphsfcsjqqm" path="res://cuenta_atras.gd" id="20_82xsv"]
 [ext_resource type="Script" uid="uid://f357vglbvxec" path="res://sonido.gd" id="21_getpj"]
 [ext_resource type="Script" uid="uid://chdkyrkytxyty" path="res://destello.gd" id="22_d13ii"]
-[ext_resource type="Script" uid="uid://betxg37pce23f" path="res://menu_pausa.gd" id="22_ryguw"]
 [ext_resource type="Script" uid="uid://ci6yqha8bh2cx" path="res://muerte.gd" id="23_1u8w0"]
-[ext_resource type="Shader" uid="uid://b6cm5qm85u8sv" path="res://desenfoque.gdshader" id="23_d13ii"]
-[ext_resource type="Texture2D" uid="uid://deusyr0qb6mgk" path="res://Animaciones y Personajes/letrero.png" id="24_0odxb"]
 [ext_resource type="PackedScene" uid="uid://dwih1ykkb57aj" path="res://camara_combate.tscn" id="24_1u8w0"]
-[ext_resource type="Texture2D" uid="uid://bthwu4d4xt5eu" path="res://Animaciones y Personajes/logo.png" id="27_a6jrf"]
 [ext_resource type="FontFile" uid="uid://c0u24elkd4a8u" path="res://Anton-Regular.ttf" id="27_htxhm"]
-[ext_resource type="Texture2D" uid="uid://qi4vb7dr6qnj" path="res://Animaciones y Personajes/boton_rojo.png" id="27_seu75"]
-[ext_resource type="Texture2D" uid="uid://c7h64kh1q67qt" path="res://Animaciones y Personajes/boton_amarillo.png" id="28_htxhm"]
-[ext_resource type="Texture2D" uid="uid://idpo2a0tsrw0" path="res://Animaciones y Personajes/boton_azul.png" id="29_jq2sk"]
-[ext_resource type="Texture2D" uid="uid://c63nd0rdb4h08" path="res://Animaciones y Personajes/boton_verde.png" id="30_4k2k6"]
-[ext_resource type="Texture2D" uid="uid://xf5w577ylj53" path="res://Animaciones y Personajes/marco_grafiti.png" id="32_jq2sk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="CieloMat"]
 sky_top_color = Color(0.18039216, 0.2901961, 0.41960785, 1)
@@ -80,50 +72,6 @@ uv1_scale = Vector3(10, 10, 10)
 [sub_resource type="PlaneMesh" id="PlaneMesh_uxa2c"]
 material = SubResource("StandardMaterial3D_hchaj")
 size = Vector2(120, 120)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ryguw"]
-shader = ExtResource("23_d13ii")
-shader_parameter/desenfoque = 2.5
-shader_parameter/oscuridad = 0.45
-shader_parameter/tinte = Color(1, 0.78, 0.5, 1)
-shader_parameter/vineta = 0.7
-shader_parameter/tamano_puntos = 7.0
-shader_parameter/fuerza_puntos = 0.3
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0odxb"]
-content_margin_left = 75.0
-content_margin_top = 126.0
-content_margin_right = 74.0
-content_margin_bottom = 66.0
-texture = ExtResource("24_0odxb")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s0n2h"]
-texture = ExtResource("27_seu75")
-texture_margin_left = 18.0
-texture_margin_top = 18.0
-texture_margin_right = 18.0
-texture_margin_bottom = 18.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xiwp4"]
-texture = ExtResource("28_htxhm")
-texture_margin_left = 18.0
-texture_margin_top = 18.0
-texture_margin_right = 18.0
-texture_margin_bottom = 18.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sal44"]
-texture = ExtResource("29_jq2sk")
-texture_margin_left = 18.0
-texture_margin_top = 18.0
-texture_margin_right = 18.0
-texture_margin_bottom = 18.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r2b6k"]
-texture = ExtResource("30_4k2k6")
-texture_margin_left = 18.0
-texture_margin_top = 18.0
-texture_margin_right = 18.0
-texture_margin_bottom = 18.0
 
 [node name="Main" type="Node3D" unique_id=187010590]
 
@@ -252,88 +200,7 @@ mesh = SubResource("PlaneMesh_uxa2c")
 [node name="Plaza Imperial" parent="." unique_id=1062069240 instance=ExtResource("16_2cqfq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
 
-[node name="MenuPausa" type="CanvasLayer" parent="." unique_id=92321513]
-layer = 10
-script = ExtResource("22_ryguw")
-
-[node name="Fondo" type="ColorRect" parent="MenuPausa" unique_id=1846731685]
-material = SubResource("ShaderMaterial_ryguw")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.5882353)
-
-[node name="Centro" type="CenterContainer" parent="MenuPausa/Fondo" unique_id=1658938642]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.33
-anchor_right = 0.88
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Letrero" type="PanelContainer" parent="MenuPausa/Fondo/Centro" unique_id=1762399435]
-custom_minimum_size = Vector2(474, 504)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_0odxb")
-
-[node name="VBox" type="VBoxContainer" parent="MenuPausa/Fondo/Centro/Letrero" unique_id=1963514331]
-layout_mode = 2
-theme_override_constants/separation = 21
-
-[node name="BotonReanudar" type="Button" parent="MenuPausa/Fondo/Centro/Letrero/VBox" unique_id=2069802682]
-custom_minimum_size = Vector2(280, 62)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("27_htxhm")
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxTexture_s0n2h")
-text = "Continuar"
-
-[node name="BotonReiniciar" type="Button" parent="MenuPausa/Fondo/Centro/Letrero/VBox" unique_id=2128019423]
-custom_minimum_size = Vector2(280, 62)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("27_htxhm")
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxTexture_xiwp4")
-text = "Reiniciar"
-
-[node name="BotonLocalidad" type="Button" parent="MenuPausa/Fondo/Centro/Letrero/VBox" unique_id=2082045252]
-custom_minimum_size = Vector2(280, 62)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("27_htxhm")
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxTexture_sal44")
-text = "Localidades"
-
-[node name="BotonSalir" type="Button" parent="MenuPausa/Fondo/Centro/Letrero/VBox" unique_id=81658467]
-custom_minimum_size = Vector2(280, 62)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("27_htxhm")
-theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxTexture_r2b6k")
-text = "Salir"
-
-[node name="Marco" type="TextureRect" parent="MenuPausa/Fondo" unique_id=251265057]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("32_jq2sk")
-expand_mode = 1
-
-[node name="Logo" type="TextureRect" parent="MenuPausa/Fondo" unique_id=219651232]
-layout_mode = 1
-offset_top = 203.0
-offset_right = 459.0
-offset_bottom = 387.0
-mouse_filter = 2
-texture = ExtResource("27_a6jrf")
-expand_mode = 1
+[node name="MenuPausa" parent="." unique_id=955633611 instance=ExtResource("11_2cqfq")]
 
 [node name="CuentaAtras" type="CanvasLayer" parent="." unique_id=791936807]
 script = ExtResource("20_82xsv")
@@ -349,8 +216,3 @@ script = ExtResource("23_1u8w0")
 
 [node name="CamaraCombate" parent="." unique_id=1522905017 instance=ExtResource("24_1u8w0")]
 fov = 55.0
-
-[connection signal="pressed" from="MenuPausa/Fondo/Centro/Letrero/VBox/BotonReanudar" to="MenuPausa" method="_on_boton_reanudar_pressed"]
-[connection signal="pressed" from="MenuPausa/Fondo/Centro/Letrero/VBox/BotonReiniciar" to="MenuPausa" method="_on_boton_reiniciar_pressed"]
-[connection signal="pressed" from="MenuPausa/Fondo/Centro/Letrero/VBox/BotonLocalidad" to="MenuPausa" method="_on_boton_localidades_pressed"]
-[connection signal="pressed" from="MenuPausa/Fondo/Centro/Letrero/VBox/BotonSalir" to="MenuPausa" method="_on_boton_salir_pressed"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cyqydg6txdvic"
+path="res://.godot/imported/Crack Family - Insurgentes Ft. Engendros Del Pantano [uTfuFfP1WCQ].mp3-7265d823214b50ba22b1d4bb6d76cace.mp3str"
+
+[deps]
+
+source_file="res://musica/Crack Family - Insurgentes Ft. Engendros Del Pantano [uTfuFfP1WCQ].mp3"
+dest_files=["res://.godot/imported/Crack Family - Insurgentes Ft. Engendros Del Pantano [uTfuFfP1WCQ].mp3-7265d823214b50ba22b1d4bb6d76cace.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

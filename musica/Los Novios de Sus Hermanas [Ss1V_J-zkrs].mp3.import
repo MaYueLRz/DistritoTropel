@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dkw21aml1slyk"
+path="res://.godot/imported/Los Novios de Sus Hermanas [Ss1V_J-zkrs].mp3-09b22d49545966669b582a6ef65152f4.mp3str"
+
+[deps]
+
+source_file="res://musica/Los Novios de Sus Hermanas [Ss1V_J-zkrs].mp3"
+dest_files=["res://.godot/imported/Los Novios de Sus Hermanas [Ss1V_J-zkrs].mp3-09b22d49545966669b582a6ef65152f4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

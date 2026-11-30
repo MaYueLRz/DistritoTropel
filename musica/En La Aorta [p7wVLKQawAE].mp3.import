@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://daey7bgod5f86"
+path="res://.godot/imported/En La Aorta [p7wVLKQawAE].mp3-29e303fc967a1ba2bd6772023f283b43.mp3str"
+
+[deps]
+
+source_file="res://musica/En La Aorta [p7wVLKQawAE].mp3"
+dest_files=["res://.godot/imported/En La Aorta [p7wVLKQawAE].mp3-29e303fc967a1ba2bd6772023f283b43.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

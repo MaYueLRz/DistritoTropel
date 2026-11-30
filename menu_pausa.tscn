@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://cjbpq2tkdqkuo"]
+
+[ext_resource type="Script" uid="uid://betxg37pce23f" path="res://menu_pausa.gd" id="1_4gd8f"]
+[ext_resource type="Shader" uid="uid://b6cm5qm85u8sv" path="res://desenfoque.gdshader" id="2_0ajiv"]
+[ext_resource type="Texture2D" uid="uid://deusyr0qb6mgk" path="res://Animaciones y Personajes/letrero.png" id="3_vf65x"]
+[ext_resource type="FontFile" uid="uid://c0u24elkd4a8u" path="res://Anton-Regular.ttf" id="4_wt3wu"]
+[ext_resource type="Texture2D" uid="uid://qi4vb7dr6qnj" path="res://Animaciones y Personajes/boton_rojo.png" id="5_b7su8"]
+[ext_resource type="Texture2D" uid="uid://c7h64kh1q67qt" path="res://Animaciones y Personajes/boton_amarillo.png" id="6_uxsbq"]
+[ext_resource type="Texture2D" uid="uid://idpo2a0tsrw0" path="res://Animaciones y Personajes/boton_azul.png" id="7_gko3u"]
+[ext_resource type="Texture2D" uid="uid://c63nd0rdb4h08" path="res://Animaciones y Personajes/boton_verde.png" id="8_8fp40"]
+[ext_resource type="Texture2D" uid="uid://xf5w577ylj53" path="res://Animaciones y Personajes/marco_grafiti.png" id="9_bwfbw"]
+[ext_resource type="Texture2D" uid="uid://bthwu4d4xt5eu" path="res://Animaciones y Personajes/logo.png" id="10_47nkx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ryguw"]
+shader = ExtResource("2_0ajiv")
+shader_parameter/desenfoque = 2.5
+shader_parameter/oscuridad = 0.45
+shader_parameter/tinte = Color(1, 0.78, 0.5, 1)
+shader_parameter/vineta = 0.7
+shader_parameter/tamano_puntos = 7.0
+shader_parameter/fuerza_puntos = 0.3
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0odxb"]
+content_margin_left = 75.0
+content_margin_top = 126.0
+content_margin_right = 74.0
+content_margin_bottom = 66.0
+texture = ExtResource("3_vf65x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s0n2h"]
+texture = ExtResource("5_b7su8")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xiwp4"]
+texture = ExtResource("6_uxsbq")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sal44"]
+texture = ExtResource("7_gko3u")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r2b6k"]
+texture = ExtResource("8_8fp40")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[node name="MenuPausa" type="CanvasLayer" unique_id=955633611]
+layer = 10
+script = ExtResource("1_4gd8f")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=464908343]
+material = SubResource("ShaderMaterial_ryguw")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Centro" type="CenterContainer" parent="Fondo" unique_id=654761720]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.33
+anchor_right = 0.88
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Letrero" type="PanelContainer" parent="Fondo/Centro" unique_id=8510951]
+custom_minimum_size = Vector2(474, 504)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_0odxb")
+
+[node name="VBox" type="VBoxContainer" parent="Fondo/Centro/Letrero" unique_id=2125873789]
+layout_mode = 2
+theme_override_constants/separation = 21
+
+[node name="BotonReanudar" type="Button" parent="Fondo/Centro/Letrero/VBox" unique_id=369090700]
+custom_minimum_size = Vector2(280, 62)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_wt3wu")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_s0n2h")
+text = "Continuar"
+
+[node name="BotonReiniciar" type="Button" parent="Fondo/Centro/Letrero/VBox" unique_id=391511327]
+custom_minimum_size = Vector2(280, 62)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_wt3wu")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_xiwp4")
+text = "Reiniciar"
+
+[node name="BotonLocalidad" type="Button" parent="Fondo/Centro/Letrero/VBox" unique_id=2014567853]
+custom_minimum_size = Vector2(280, 62)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_wt3wu")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_sal44")
+text = "Localidades"
+
+[node name="BotonSalir" type="Button" parent="Fondo/Centro/Letrero/VBox" unique_id=1124777719]
+custom_minimum_size = Vector2(280, 62)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_wt3wu")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxTexture_r2b6k")
+text = "Salir"
+
+[node name="Marco" type="TextureRect" parent="Fondo" unique_id=1285552098]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_bwfbw")
+expand_mode = 1
+
+[node name="Logo" type="TextureRect" parent="Fondo" unique_id=202539917]
+layout_mode = 1
+offset_top = 203.0
+offset_right = 459.0
+offset_bottom = 387.0
+mouse_filter = 2
+texture = ExtResource("10_47nkx")
+expand_mode = 1
+
+[connection signal="pressed" from="Fondo/Centro/Letrero/VBox/BotonReanudar" to="." method="_on_boton_reanudar_pressed"]
+[connection signal="pressed" from="Fondo/Centro/Letrero/VBox/BotonReiniciar" to="." method="_on_boton_reiniciar_pressed"]
+[connection signal="pressed" from="Fondo/Centro/Letrero/VBox/BotonLocalidad" to="." method="_on_boton_localidad_pressed"]
+[connection signal="pressed" from="Fondo/Centro/Letrero/VBox/BotonSalir" to="." method="_on_boton_salir_pressed"]
