@@ -34,7 +34,7 @@ var cuadros_prueba = 0
 @export var tiempo_arranque = 0.25
 @export var sufijo = ""
 
-@onready var anim = $Modelo/AnimationPlayer
+@onready var anim = $Modelo.find_child("AnimationPlayer", true, false)
 @export var animacion_dano = "GolpeCabeza/mixamo_com"
 @export var cuadros_reaccion = 18
 var reloj_reaccion = 0

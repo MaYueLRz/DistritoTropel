@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://b6w580aga6rw"]
+
+[ext_resource type="PackedScene" uid="uid://dy2ia075sb8px" path="res://Animaciones y Personajes/chito__anime_character.glb" id="1_g5nnh"]
+[ext_resource type="AnimationLibrary" uid="uid://cgsl26n6kn4xr" path="res://Animaciones y Personajes/Body Block.fbx" id="2_fvd6k"]
+[ext_resource type="AnimationLibrary" uid="uid://bxmfedltvjt3d" path="res://Animaciones y Personajes/Walking Backwards.fbx" id="3_6erdc"]
+[ext_resource type="AnimationLibrary" uid="uid://vs78i44phd4t" path="res://Animaciones y Personajes/Inverted Double Kick To Kip Up.fbx" id="4_sbxf2"]
+[ext_resource type="AnimationLibrary" uid="uid://b3yt85yxvh7v4" path="res://Animaciones y Personajes/Dying.fbx" id="5_1xraj"]
+[ext_resource type="AnimationLibrary" uid="uid://c55k8pq5x0oc1" path="res://Animaciones y Personajes/Punching derecho.fbx" id="6_8rk5l"]
+[ext_resource type="AnimationLibrary" uid="uid://kvejdmpjrjvt" path="res://Animaciones y Personajes/Punching izquierdo.fbx" id="7_uka68"]
+[ext_resource type="AnimationLibrary" uid="uid://u7rp7jl6dpxk" path="res://Animaciones y Personajes/Head Hit.fbx" id="8_jyf3a"]
+[ext_resource type="AnimationLibrary" uid="uid://c5dolbl2re6v3" path="res://Animaciones y Personajes/Hit To Body.fbx" id="9_2s1oy"]
+[ext_resource type="AnimationLibrary" uid="uid://d20avk0pslg0t" path="res://Animaciones y Personajes/Standing 1H Magic Attack 01.fbx" id="10_ehqnp"]
+[ext_resource type="AnimationLibrary" uid="uid://gn6g6505en0s" path="res://Animaciones y Personajes/Standing 2H Magic Attack 02.fbx" id="11_clcr1"]
+[ext_resource type="AnimationLibrary" uid="uid://4w5aaqbyg0ej" path="res://Animaciones y Personajes/Standing 2H Magic Attack 04.fbx" id="12_g4p7m"]
+[ext_resource type="AnimationLibrary" uid="uid://dy3pso5dg0h1o" path="res://Animaciones y Personajes/Fighting Idle.fbx" id="13_fjtxb"]
+[ext_resource type="AnimationLibrary" uid="uid://ba6kka1ge04in" path="res://Animaciones y Personajes/Lateralwalk.fbx" id="14_m682x"]
+[ext_resource type="AnimationLibrary" uid="uid://bs8vbtgkeweiq" path="res://Animaciones y Personajes/Getting Up (1).fbx" id="15_to22c"]
+[ext_resource type="AnimationLibrary" uid="uid://2xhkffx3mpjg" path="res://Animaciones y Personajes/Mma Kick.fbx" id="16_rakg3"]
+[ext_resource type="AnimationLibrary" uid="uid://ca5d54otvjbfo" path="res://Animaciones y Personajes/Running (1).fbx" id="17_w6wan"]
+[ext_resource type="AnimationLibrary" uid="uid://dgdw4i7yhajk3" path="res://Animaciones y Personajes/Flying Back Death.fbx" id="18_nockf"]
+[ext_resource type="AnimationLibrary" uid="uid://b01j55kxr3u8m" path="res://Animaciones y Personajes/Walking.fbx" id="19_e2vec"]
+
+[node name="Sketchfab_Scene" unique_id=998206738 instance=ExtResource("1_g5nnh")]
+
+[node name="GeneralSkeleton" parent="Sketchfab_model/0d36d9baa9704677878db7aa7a979aa0_fbx/Object_2/RootNode/Armature/Object_5" parent_id_path=PackedInt32Array(330419398) index="0" unique_id=611712964]
+bones/1/position = Vector3(-0.013860665, 1.3603129, -0.14424726)
+bones/1/rotation = Quaternion(-5.3085387e-08, 0.25214642, 5.2154064e-08, 0.96768916)
+bones/2/rotation = Quaternion(-0.031474743, -5.5442797e-09, -2.0372681e-09, 0.99950457)
+bones/3/rotation = Quaternion(-0.020674292, 0.0045039533, 0.023895375, 0.9994906)
+bones/4/rotation = Quaternion(0.06392377, -0.04773925, -0.023463627, 0.9965362)
+bones/5/rotation = Quaternion(0.07506788, 0.11480897, 0.10291507, 0.98518634)
+bones/6/rotation = Quaternion(0.060036648, 0.3528143, -0.092146836, 0.9292075)
+bones/7/position = Vector3(0.115447216, 0.14817412, 0.18015535)
+bones/8/position = Vector3(-0.10481604, 0.14817418, 0.18015535)
+bones/9/rotation = Quaternion(0.40069333, 0.49212605, -0.5672587, 0.5248565)
+bones/10/rotation = Quaternion(-0.36386085, 0.0010238662, 0.06293517, 0.9293242)
+bones/11/rotation = Quaternion(-0.38906038, -0.0010699257, 0.05907917, 0.91931534)
+bones/12/rotation = Quaternion(0.14671685, -0.95739627, -0.23857196, -0.07035695)
+bones/13/rotation = Quaternion(0.084462985, 0.047441695, 0.48742622, 0.86777365)
+bones/14/rotation = Quaternion(0.45805493, -0.07075429, -0.0576981, 0.8842231)
+bones/15/rotation = Quaternion(0.3589664, 0.05802031, -0.05532279, 0.92990124)
+bones/16/rotation = Quaternion(0.07997588, 0.010869189, 0.13423018, 0.9876578)
+bones/17/rotation = Quaternion(0.00418777, 4.4703484e-08, 8.940697e-08, 0.99999124)
+bones/18/rotation = Quaternion(-0.0605597, -7.078052e-08, -1.4901163e-08, 0.99816465)
+bones/19/rotation = Quaternion(0.61557955, 0.00074248586, 0.2428231, 0.7497322)
+bones/20/rotation = Quaternion(0.5327213, -0.061652727, 0.15553783, 0.8295873)
+bones/21/rotation = Quaternion(0.60043865, -0.051171668, 0.15929379, 0.78197217)
+bones/22/rotation = Quaternion(0.6054749, 0.014862004, 0.21203634, 0.766955)
+bones/23/rotation = Quaternion(0.56083316, -0.022838207, 0.14884342, 0.8141194)
+bones/24/rotation = Quaternion(0.47481197, -0.032192964, 0.14710397, 0.8671088)
+bones/25/rotation = Quaternion(0.0991744, 0.0017084556, 0.017139385, 0.994921)
+bones/26/rotation = Quaternion(-0.038127232, 3.5762787e-07, 2.1979213e-07, 0.99927294)
+bones/27/rotation = Quaternion(0.009087693, -7.8231096e-08, 1.4901161e-08, 0.9999587)
+bones/28/rotation = Quaternion(0.5684998, -0.41609943, 0.5790052, 0.41039294)
+bones/29/rotation = Quaternion(0.4683704, -0.105314955, -0.26048478, 0.8376668)
+bones/30/rotation = Quaternion(-0.0027327246, -0.027794939, -0.0044720466, 0.9995999)
+bones/31/rotation = Quaternion(-0.31016412, 0.06250906, -0.21858509, 0.92309886)
+bones/32/rotation = Quaternion(0.08254676, -0.0386334, -0.43320918, 0.89667344)
+bones/33/rotation = Quaternion(0.0642786, 0.17606501, 0.43240443, 0.88198406)
+bones/34/rotation = Quaternion(-0.06494975, 0.22401807, 0.40961888, 0.88193536)
+bones/35/rotation = Quaternion(0.62746173, 0.108809754, 0.06481423, 0.76827824)
+bones/36/rotation = Quaternion(0.58649325, -0.050500974, 0.15505876, 0.7933676)
+bones/37/rotation = Quaternion(0.50915015, -0.18299945, -0.01509724, 0.8408624)
+bones/38/rotation = Quaternion(0.63822776, 0.085754454, 0.10379132, 0.7579834)
+bones/39/rotation = Quaternion(0.56884116, -0.10241386, 0.16411486, 0.79937315)
+bones/40/rotation = Quaternion(0.53700066, -0.22682361, 0.005554873, 0.81249654)
+bones/41/rotation = Quaternion(0.63154244, 0.08097397, 0.110831626, 0.7630949)
+bones/42/rotation = Quaternion(0.5862456, -0.109764084, 0.166078, 0.78529364)
+bones/43/rotation = Quaternion(0.41977257, -0.23295106, -0.017211521, 0.87705684)
+bones/44/rotation = Quaternion(0.5930773, 0.06271189, 0.13307223, 0.79159236)
+bones/45/rotation = Quaternion(0.6028181, -0.14660285, 0.16007355, 0.76778555)
+bones/46/rotation = Quaternion(0.52821106, -0.25339776, 0.010570518, 0.8103524)
+bones/47/rotation = Quaternion(-0.038116567, 0.18557557, 0.9803937, 0.05419459)
+bones/48/rotation = Quaternion(-0.29388365, -1.0459336e-06, 0.05885613, 0.95402753)
+bones/49/rotation = Quaternion(0.59586096, -0.10714069, 0.053402234, 0.79411507)
+bones/50/rotation = Quaternion(-0.015464889, -0.9996465, -0.020594573, 0.006612519)
+bones/51/rotation = Quaternion(-0.1328153, 0.16173829, 0.97455937, 0.08021752)
+bones/52/rotation = Quaternion(-0.2728723, -0.0005505421, 0.08625024, 0.9581761)
+bones/53/rotation = Quaternion(0.6008283, -0.039932974, -0.0323972, 0.79772246)
+bones/54/rotation = Quaternion(0.2469567, 0.042824805, -0.010925249, 0.96801823)
+bones/55/position = Vector3(0.10854734, 0.16189171, -0.100360535)
+bones/55/rotation = Quaternion(0.27170596, 0.47934696, 0.8147759, -0.18039611)
+bones/56/position = Vector3(-0.16389287, 0.18958908, -0.02797842)
+bones/56/rotation = Quaternion(0.12692773, 0.51198554, 0.8476731, -0.05666133)
+bones/57/position = Vector3(0.3097472, 2.6923509, -0.40001968)
+bones/57/rotation = Quaternion(0.10384562, 0.59101534, 0.23923361, -0.7633376)
+bones/58/position = Vector3(-0.2727065, 1.3358167, 0.1716322)
+bones/58/rotation = Quaternion(0.78174406, 0.1756638, 0.31455794, 0.5089909)
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=817983353]
+libraries/Bloqueo = ExtResource("2_fvd6k")
+libraries/CaminataTrasera = ExtResource("3_6erdc")
+libraries/Contra = ExtResource("4_sbxf2")
+libraries/Dying = ExtResource("5_1xraj")
+libraries/Golpe = ExtResource("6_8rk5l")
+libraries/Golpe2 = ExtResource("7_uka68")
+libraries/GolpeCabeza = ExtResource("8_jyf3a")
+libraries/GolpeCuerpo = ExtResource("9_2s1oy")
+libraries/Hechizo1 = ExtResource("10_ehqnp")
+libraries/Hechizo2 = ExtResource("11_clcr1")
+libraries/Hechizo3 = ExtResource("12_g4p7m")
+libraries/Idile = ExtResource("13_fjtxb")
+libraries/Lateral = ExtResource("14_m682x")
+libraries/Levantarse = ExtResource("15_to22c")
+libraries/Patada = ExtResource("16_rakg3")
+libraries/Sprint = ExtResource("17_w6wan")
+libraries/Volar = ExtResource("18_nockf")
+libraries/Walk = ExtResource("19_e2vec")

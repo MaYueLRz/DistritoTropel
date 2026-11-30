@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://dfw417kxa4ahx"]
 
-[ext_resource type="PackedScene" path="res://hud_juego.tscn" id="1_ntphg"]
-[ext_resource type="Script" uid="uid://c43r45xkk1kmo" path="res://camera_sigue.gd" id="3_aqql2"]
+[ext_resource type="PackedScene" uid="uid://dym3melwah4a0" path="res://hud_juego.tscn" id="1_ntphg"]
 [ext_resource type="Script" uid="uid://cdh6t7pgjt6gc" path="res://dibujo.gd" id="20_8uf0x"]
 [ext_resource type="Script" uid="uid://bedyj56pipani" path="res://partida.gd" id="20_fafir"]
 [ext_resource type="Script" uid="uid://ddudhcldqdykp" path="res://consumible.gd" id="21_doifd"]
+[ext_resource type="PackedScene" uid="uid://cotoh0pxtjsdf" path="res://personaje_chito.tscn" id="22_5twmr"]
+[ext_resource type="PackedScene" uid="uid://dwih1ykkb57aj" path="res://camara_combate.tscn" id="22_k44o6"]
 [ext_resource type="Script" uid="uid://betxg37pce23f" path="res://menu_pausa.gd" id="24_kh2kt"]
 [ext_resource type="Shader" uid="uid://b6cm5qm85u8sv" path="res://desenfoque.gdshader" id="25_ob3qs"]
 [ext_resource type="Texture2D" uid="uid://deusyr0qb6mgk" path="res://Animaciones y Personajes/letrero.png" id="26_uqeoc"]
@@ -175,20 +176,11 @@ albedo_color = Color(0.85, 0.55, 0.25, 1)
 
 [node name="Personaje" parent="." unique_id=954845591 node_paths=PackedStringArray("camara", "rival") groups=["jugador1"] instance=ExtResource("30_2ug18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.1345005)
-camara = NodePath("../CameraRig/SpringArm3D/Camera3D")
+camara = NodePath("")
 rival = NodePath("../Personaje2")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1841830440]
 environment = SubResource("Entorno")
-
-[node name="CameraRig" type="Node3D" parent="." unique_id=1323825294 node_paths=PackedStringArray("objetivo", "rival")]
-script = ExtResource("3_aqql2")
-objetivo = NodePath("../Personaje")
-rival = NodePath("../Personaje2")
-
-[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=1506896914]
-
-[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D" unique_id=705986188]
 
 [node name="Sol" type="DirectionalLight3D" parent="." unique_id=1911853749]
 transform = Transform3D(-0.7071064, -0.5792278, 0.40557972, 0, 0.5735763, 0.8191519, -0.7071064, 0.5792278, -0.40557972, 0, 6, 0)
@@ -334,12 +326,6 @@ shape = SubResource("ConcavePolygonShape3D_8uf0x")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00754261, -2.6714835, -0.119264126)
 mesh = SubResource("PlaneMesh_mivf0")
 
-[node name="Personaje2" parent="." unique_id=21036145 node_paths=PackedStringArray("camara", "rival") groups=["jugador2"] instance=ExtResource("30_2ug18")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
-camara = NodePath("../CameraRig/SpringArm3D/Camera3D")
-sufijo = "_p2"
-rival = NodePath("../Personaje")
-
 [node name="Sonido" type="Node" parent="." unique_id=2028389756]
 script = ExtResource("31_ntphg")
 
@@ -411,6 +397,15 @@ surface_material_override/0 = SubResource("StandardMaterial3D_k44o6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Refajo" unique_id=94862970]
 shape = SubResource("BoxShape3D_gopj0")
+
+[node name="Personaje2" parent="." unique_id=21036145 node_paths=PackedStringArray("camara", "rival") groups=["jugador2"] instance=ExtResource("22_5twmr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+camara = NodePath("")
+sufijo = "_p2"
+rival = NodePath("../Personaje")
+
+[node name="CamaraCombate" parent="." unique_id=1522905017 instance=ExtResource("22_k44o6")]
+fov = 55.0
 
 [connection signal="pressed" from="MenuPausa/Fondo/Centro/Letrero/VBox/BotonReanudar" to="MenuPausa" method="_on_boton_reanudar_pressed"]
 [connection signal="pressed" from="MenuPausa/Fondo/Centro/Letrero/VBox/BotonReiniciar" to="MenuPausa" method="_on_boton_reiniciar_pressed"]
