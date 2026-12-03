@@ -160,11 +160,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.414454)
 camara = NodePath("../CameraRig/SpringArm3D/Camera3D")
 rival = NodePath("../Personaje2")
 
-[node name="CameraRig" type="Node3D" parent="." unique_id=1678426921 node_paths=PackedStringArray("objetivo", "rival")]
+[node name="CameraRig" type="Node3D" parent="." unique_id=1678426921 node_paths=PackedStringArray("objetivo")]
 visible = false
 script = ExtResource("1_lquwl")
 objetivo = NodePath("../Personaje")
-rival = NodePath("")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=733668452]
 

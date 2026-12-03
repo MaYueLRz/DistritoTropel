@@ -148,3 +148,5 @@ script = ExtResource("23_1u8w0")
 fov = 55.0
 
 [node name="PortalSuba" parent="." unique_id=202868616 instance=ExtResource("99_portal")]
+
+[editable path="PortalSuba"]

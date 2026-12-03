@@ -33,6 +33,9 @@ extends Node
 @export var aturdimiento_embestida = 14
 @export var separacion_bloqueo = 7.0
 @export var ventana_golpe_dash = 24
+@export var velocidad_frente = 16.0
+@export var cuadros_max_frente = 45
+@export var velocidad_anim_frente = 1.3
 var reloj_golpe = 0
 var reloj = 0
 var reloj_recuperacion = 0
@@ -96,7 +99,10 @@ func intentar():
 		return
 	if not pj.is_on_floor():
 		return
-	lanzar(leer_direccion())
+	var hacia = leer_direccion()
+	if hacia == "":
+		return
+	lanzar(hacia)
 
 
 func leer_direccion():
@@ -106,7 +112,7 @@ func leer_direccion():
 		"move_up" + suf, "move_down" + suf)
 	var mundo = Vector3(ent.x, 0.0, ent.y)
 	if mundo.length() < 0.25:
-		return "atras"
+		return ""
 	var cam = pj.get_viewport().get_camera_3d()
 	if cam != null:
 		mundo = mundo.rotated(Vector3.UP, cam.global_rotation.y)
@@ -115,7 +121,9 @@ func leer_direccion():
 	var lado = mundo.dot(pj.global_transform.basis.x)
 	if absf(lado) > absf(adelante):
 		return "der" if lado > 0.0 else "izq"
-	return "atras"
+	if adelante < 0.0:
+		return "atras"
+	return ""
 
 
 func lanzar(hacia):
@@ -133,17 +141,14 @@ func lanzar(hacia):
 			reloj_golpe = 0
 			var g = pj.get_node_or_null("Golpe")
 			if g != null:
-				g.estado = 0
-				g.esta_golpeando = false
+				var hb = pj.get_node_or_null("Hitbox")
+				if hb != null:
+					hb.apagar()
+				g.cambiar_a(0)
+				g.guardado = false
 			direccion = -base.z
-			dist = distancia_frente_max
-			var r = pj.rival
-			if r != null and is_instance_valid(r):
-				var sep = pj.global_position.distance_to(r.global_position)
-				dist = clampf(sep - radio_embestida * 0.7,
-					distancia_frente_min, distancia_frente_max)
 			pista = anim_frente
-			dur = cuadros_dash
+			dur = cuadros_max_frente
 			es_frente = true
 			pj.armadura = true
 		"atras":
@@ -168,7 +173,10 @@ func lanzar(hacia):
 	reloj = dur
 	dur_actual = dur
 	reloj_recuperacion = 0
-	rapidez = dist / (float(dur) / 60.0)
+	if es_frente:
+		rapidez = velocidad_frente
+	else:
+		rapidez = dist / (float(dur) / 60.0)
 	pj.reloj_reaccion = dur + cuadros_recuperacion + 1
 	if brinco > 0.0:
 		pj.velocity.y = brinco
@@ -176,7 +184,13 @@ func lanzar(hacia):
 	if hacia != "frente":
 		reloj_segundo = 0 if nivel2 else ventana_segundo + dur
 
-	poner_animacion(pista, dur)
+	if es_frente:
+		if anim.has_animation(pista):
+			anim.speed_scale = velocidad_anim_frente
+			anim.play(pista)
+			anim.seek(0.0, true)
+	else:
+		poner_animacion(pista, dur)
 
 
 func poner_animacion(pista, dur):

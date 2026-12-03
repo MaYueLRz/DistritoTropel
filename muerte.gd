@@ -59,8 +59,8 @@ func caer(pj, salud, definitiva):
 	if ap == null:
 		cuerpo.queue_free()
 		return
-	if not ap.has_animation_library("Muerte"):
-		ap.add_animation_library("Muerte", biblioteca)
+	if not ap.has_animation_library("Dying"):
+		ap.add_animation_library("Dying", biblioteca)
 	var caida = 0.0
 	if ap.has_animation(animacion):
 		ap.get_animation(animacion).loop_mode = Animation.LOOP_NONE
