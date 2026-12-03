@@ -76,8 +76,8 @@ func empezar():
 
 # Quita el control a todos los que se mueven o golpean y los deja en su pose quieta.
 func congelar():
-	var hijos = ["Golpe", "Inventario", "Interactuar"]
-	for grupo in ["jugador1", "jugador2", "enemigo", "partida"]:
+	var hijos = ["Golpe", "Inventario", "Interactuar", "Hechizo", "Dash"]
+	for grupo in ["jugador", "jugador1", "jugador2", "enemigo", "partida"]:
 		for nodo in get_tree().get_nodes_in_group(grupo):
 			if nodo in congelados:
 				continue
@@ -94,7 +94,8 @@ func congelar():
 
 # Idle y de frente al rival, porque personaje.gd no corre mientras está congelado.
 func posar(pj):
-	var anim = pj.get_node_or_null("Modelo/AnimationPlayer")
+	var modelo = pj.get_node_or_null("Modelo")
+	var anim = modelo.find_child("AnimationPlayer", true, false) if modelo != null else null
 	if anim != null and anim.has_animation("Idile/mixamo_com"):
 		anim.play("Idile/mixamo_com")
 	var rival = pj.get("rival")

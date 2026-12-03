@@ -74,6 +74,9 @@ func _physics_process(_delta):
 			return
 		reloj -= 1
 		if es_frente:
+			if not rival_alcanzable():
+				terminar(true)
+				return
 			apuntar_al_rival()
 		pj.empuje = direccion * rapidez
 		if es_frente and not ya_embistio:
@@ -101,6 +104,8 @@ func intentar():
 		return
 	var hacia = leer_direccion()
 	if hacia == "":
+		return
+	if hacia == "frente" and not rival_alcanzable():
 		return
 	lanzar(hacia)
 
@@ -258,3 +263,13 @@ func terminar(con_recuperacion):
 	else:
 		reloj_recuperacion = 0
 		pj.reloj_reaccion = 0
+
+func rival_alcanzable():
+	var r = pj.rival
+	if r == null or not is_instance_valid(r):
+		return false
+	if r.derribado or r.levantandose:
+		return false
+	if not r.is_on_floor():
+		return false
+	return true
