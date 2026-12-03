@@ -6,7 +6,7 @@ const LUGARES ={
 		["La Media Torta",""],
 	],
 		"Suba":[
-		["Portal Suba","res://main.tscn"],
+		["Portal Suba","res://combate_portal_suba.tscn"],
 		["Fontanar",""],
 		["Coliseo Tibabuyes",""],
 	],

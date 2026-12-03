@@ -7,20 +7,24 @@ extends Control
 
 const CONTROLES_P1 = [
 	["MOVER", "W A S D"],
-	["GOLPEAR", "X"],
-	["BLOQUEAR", "C"],
-	["CORRER", "V"],
-	["OBJETO 1", "R"],
-	["OBJETO 2", "T"],
+	["GOLPEAR", "J"],
+	["BLOQUEAR", "K"],
+	["CORRER", "SHIFT"],
+	["HECHIZO", "L"],
+	["DASH", "ESPACIO"],
+	["OBJETO 1", "O"],
+	["OBJETO 2", "P"],
 ]
 
 const CONTROLES_P2 = [
-	["MOVER", "FLECHAS"],
-	["GOLPEAR", "K"],
-	["BLOQUEAR", "Ñ"],
-	["CORRER", "L"],
-	["OBJETO 1", "O"],
-	["OBJETO 2", "P"],
+	["MOVER", "JOYSTICK"],
+	["GOLPEAR", "CUADRADO"],
+	["BLOQUEAR", "R1"],
+	["CORRER", "R2(GATILLO DERECHO)"],
+	["HECHIZO", "CIRCULO"],
+	["DASH", "EQUIS"],
+	["OBJETO 1", "FLECHA DERECHA"],
+	["OBJETO 2", "FLECHA IZQUIERDA"],
 ]
 
 # ================= COLORES =================
