@@ -105,6 +105,7 @@ func soltar():
 		"aturdimiento": 20 if paso < 3 else 40,
 		"reaccion": "GolpeCuerpo/mixamo_com" if paso < 3 else "Volar/mixamo_com",
 		"alzado": 0.0 if paso < 3 else 7.0,
+		"distancia": true,
 	}
 	pj.get_tree().current_scene.add_child(p)
 	p.global_transform = pj.global_transform

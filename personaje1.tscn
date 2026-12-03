@@ -20,18 +20,25 @@
 [ext_resource type="AnimationLibrary" uid="uid://ba6kka1ge04in" path="res://Animaciones y Personajes/Lateralwalk.fbx" id="12_ylqgm"]
 [ext_resource type="AnimationLibrary" uid="uid://c5dolbl2re6v3" path="res://Animaciones y Personajes/Hit To Body.fbx" id="13_61rrn"]
 [ext_resource type="AnimationLibrary" uid="uid://2xhkffx3mpjg" path="res://Animaciones y Personajes/Mma Kick.fbx" id="13_e1cpc"]
+[ext_resource type="AnimationLibrary" uid="uid://dq0q83ewvoiis" path="res://Animaciones y Personajes/Backflip.fbx" id="13_ttbxm"]
 [ext_resource type="AnimationLibrary" uid="uid://b01j55kxr3u8m" path="res://Animaciones y Personajes/Walking.fbx" id="15_7n6cs"]
 [ext_resource type="AnimationLibrary" uid="uid://b3yt85yxvh7v4" path="res://Animaciones y Personajes/Dying.fbx" id="15_e1cpc"]
 [ext_resource type="AnimationLibrary" uid="uid://vs78i44phd4t" path="res://Animaciones y Personajes/Inverted Double Kick To Kip Up.fbx" id="16_hcmpx"]
 [ext_resource type="PackedScene" path="res://addons/emberset/effects/shield/bubble_shock.tscn" id="18_om665"]
+[ext_resource type="AnimationLibrary" uid="uid://bed35g36bghl2" path="res://Animaciones y Personajes/Standing Dodge Right.fbx" id="18_qgxwl"]
 [ext_resource type="AnimationLibrary" uid="uid://dgdw4i7yhajk3" path="res://Animaciones y Personajes/Flying Back Death.fbx" id="19_beodc"]
+[ext_resource type="AnimationLibrary" uid="uid://byqfd2sg13wid" path="res://Animaciones y Personajes/Standing Dodge Left.fbx" id="19_ooxsv"]
 [ext_resource type="AnimationLibrary" uid="uid://d20avk0pslg0t" path="res://Animaciones y Personajes/Standing 1H Magic Attack 01.fbx" id="22_urusy"]
 [ext_resource type="AnimationLibrary" uid="uid://ca5d54otvjbfo" path="res://Animaciones y Personajes/Running (1).fbx" id="23_8usrc"]
 [ext_resource type="AnimationLibrary" uid="uid://gn6g6505en0s" path="res://Animaciones y Personajes/Standing 2H Magic Attack 02.fbx" id="23_aeqki"]
 [ext_resource type="AnimationLibrary" uid="uid://bs8vbtgkeweiq" path="res://Animaciones y Personajes/Getting Up (1).fbx" id="23_e1cpc"]
 [ext_resource type="AnimationLibrary" uid="uid://4w5aaqbyg0ej" path="res://Animaciones y Personajes/Standing 2H Magic Attack 04.fbx" id="24_1m3ex"]
+[ext_resource type="AnimationLibrary" uid="uid://0olnohqjw2id" path="res://Animaciones y Personajes/Dodge with a right roll.fbx" id="31_163v5"]
 [ext_resource type="Script" uid="uid://cqiqofyc2arxq" path="res://hechizo.gd" id="31_urusy"]
 [ext_resource type="PackedScene" uid="uid://2ccsh0hflypr" path="res://proyectil.tscn" id="32_aeqki"]
+[ext_resource type="AnimationLibrary" uid="uid://cjnaocctistx4" path="res://Animaciones y Personajes/Dodge with a left roll.fbx" id="32_vqa2s"]
+[ext_resource type="AnimationLibrary" uid="uid://bfrsxgurcuf62" path="res://Animaciones y Personajes/Run.fbx" id="33_ooxsv"]
+[ext_resource type="Script" uid="uid://cr0husmn1gh60" path="res://dash.gd" id="38_qgxwl"]
 
 [sub_resource type="CapsuleShape3D" id="Capsula"]
 radius = 0.35
@@ -146,10 +153,13 @@ bones/38/rotation = Quaternion(-0.0025237007, 0.6609254, -0.7504469, 0.000832489
 surface_material_override/0 = SubResource("ShaderMaterial_mivf0")
 
 [node name="AnimationPlayer" parent="Modelo" index="1" unique_id=1636750949]
+libraries/Backflip = ExtResource("13_ttbxm")
 libraries/Bloqueo = ExtResource("8_2401m")
 libraries/CaminataTrasera = ExtResource("8_61rrn")
 libraries/Contra = ExtResource("16_hcmpx")
 libraries/Dying = ExtResource("15_e1cpc")
+libraries/EsquivaDer = ExtResource("18_qgxwl")
+libraries/EsquivaIzq = ExtResource("19_ooxsv")
 libraries/Golpe = ExtResource("9_beodc")
 libraries/Golpe2 = ExtResource("10_de35w")
 libraries/GolpeCabeza = ExtResource("12_mk36t")
@@ -161,6 +171,9 @@ libraries/Idile = ExtResource("11_8usrc")
 libraries/Lateral = ExtResource("12_ylqgm")
 libraries/Levantarse = ExtResource("23_e1cpc")
 libraries/Patada = ExtResource("13_e1cpc")
+libraries/RodadaDer = ExtResource("31_163v5")
+libraries/RodadaIzq = ExtResource("32_vqa2s")
+libraries/Run = ExtResource("33_ooxsv")
 libraries/Sprint = ExtResource("23_8usrc")
 libraries/Volar = ExtResource("19_beodc")
 libraries/Walk = ExtResource("15_7n6cs")
@@ -168,7 +181,9 @@ libraries/Walk = ExtResource("15_7n6cs")
 [node name="Hechizo" type="Node" parent="." unique_id=1133856934]
 script = ExtResource("31_urusy")
 proyectil = ExtResource("32_aeqki")
-escala = Array[float]([0.5, 0.5, 1.0])
-radio_golpe = Array[float]([0.25, 0.25, 0.5])
+
+[node name="Dash" type="Node" parent="." unique_id=1210034207]
+script = ExtResource("38_qgxwl")
+anim_frente = "Run/mixamo_com"
 
 [editable path="Modelo"]

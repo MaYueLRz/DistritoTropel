@@ -2,11 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://dy2ia075sb8px" path="res://Animaciones y Personajes/chito__anime_character.glb" id="1_g5nnh"]
 [ext_resource type="AnimationLibrary" uid="uid://cgsl26n6kn4xr" path="res://Animaciones y Personajes/Body Block.fbx" id="2_fvd6k"]
+[ext_resource type="AnimationLibrary" uid="uid://dq0q83ewvoiis" path="res://Animaciones y Personajes/Backflip.fbx" id="2_uka68"]
 [ext_resource type="AnimationLibrary" uid="uid://bxmfedltvjt3d" path="res://Animaciones y Personajes/Walking Backwards.fbx" id="3_6erdc"]
 [ext_resource type="AnimationLibrary" uid="uid://vs78i44phd4t" path="res://Animaciones y Personajes/Inverted Double Kick To Kip Up.fbx" id="4_sbxf2"]
 [ext_resource type="AnimationLibrary" uid="uid://b3yt85yxvh7v4" path="res://Animaciones y Personajes/Dying.fbx" id="5_1xraj"]
 [ext_resource type="AnimationLibrary" uid="uid://c55k8pq5x0oc1" path="res://Animaciones y Personajes/Punching derecho.fbx" id="6_8rk5l"]
+[ext_resource type="AnimationLibrary" uid="uid://bed35g36bghl2" path="res://Animaciones y Personajes/Standing Dodge Right.fbx" id="7_jyf3a"]
 [ext_resource type="AnimationLibrary" uid="uid://kvejdmpjrjvt" path="res://Animaciones y Personajes/Punching izquierdo.fbx" id="7_uka68"]
+[ext_resource type="AnimationLibrary" uid="uid://byqfd2sg13wid" path="res://Animaciones y Personajes/Standing Dodge Left.fbx" id="8_2s1oy"]
 [ext_resource type="AnimationLibrary" uid="uid://u7rp7jl6dpxk" path="res://Animaciones y Personajes/Head Hit.fbx" id="8_jyf3a"]
 [ext_resource type="AnimationLibrary" uid="uid://c5dolbl2re6v3" path="res://Animaciones y Personajes/Hit To Body.fbx" id="9_2s1oy"]
 [ext_resource type="AnimationLibrary" uid="uid://d20avk0pslg0t" path="res://Animaciones y Personajes/Standing 1H Magic Attack 01.fbx" id="10_ehqnp"]
@@ -19,10 +22,12 @@
 [ext_resource type="AnimationLibrary" uid="uid://ca5d54otvjbfo" path="res://Animaciones y Personajes/Running (1).fbx" id="17_w6wan"]
 [ext_resource type="AnimationLibrary" uid="uid://dgdw4i7yhajk3" path="res://Animaciones y Personajes/Flying Back Death.fbx" id="18_nockf"]
 [ext_resource type="AnimationLibrary" uid="uid://b01j55kxr3u8m" path="res://Animaciones y Personajes/Walking.fbx" id="19_e2vec"]
+[ext_resource type="AnimationLibrary" uid="uid://0olnohqjw2id" path="res://Animaciones y Personajes/Dodge with a right roll.fbx" id="20_ehqnp"]
+[ext_resource type="AnimationLibrary" uid="uid://cjnaocctistx4" path="res://Animaciones y Personajes/Dodge with a left roll.fbx" id="21_clcr1"]
 
 [node name="Sketchfab_Scene" unique_id=998206738 instance=ExtResource("1_g5nnh")]
 
-[node name="GeneralSkeleton" parent="Sketchfab_model/0d36d9baa9704677878db7aa7a979aa0_fbx/Object_2/RootNode/Armature/Object_5" parent_id_path=PackedInt32Array(330419398) index="0" unique_id=611712964]
+[node name="GeneralSkeleton" parent="Sketchfab_model/0d36d9baa9704677878db7aa7a979aa0_fbx/Object_2/RootNode/Armature/Object_5" parent_id_path=PackedInt32Array(1350273153) index="0" unique_id=921302021]
 bones/1/position = Vector3(-0.013860665, 1.3603129, -0.14424726)
 bones/1/rotation = Quaternion(-5.3085387e-08, 0.25214642, 5.2154064e-08, 0.96768916)
 bones/2/rotation = Quaternion(-0.031474743, -5.5442797e-09, -2.0372681e-09, 0.99950457)
@@ -87,11 +92,14 @@ bones/57/rotation = Quaternion(0.10384562, 0.59101534, 0.23923361, -0.7633376)
 bones/58/position = Vector3(-0.2727065, 1.3358167, 0.1716322)
 bones/58/rotation = Quaternion(0.78174406, 0.1756638, 0.31455794, 0.5089909)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=817983353]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1773139699]
+libraries/Backflip = ExtResource("2_uka68")
 libraries/Bloqueo = ExtResource("2_fvd6k")
 libraries/CaminataTrasera = ExtResource("3_6erdc")
 libraries/Contra = ExtResource("4_sbxf2")
 libraries/Dying = ExtResource("5_1xraj")
+libraries/EsquivaDer = ExtResource("7_jyf3a")
+libraries/EsquivaIzq = ExtResource("8_2s1oy")
 libraries/Golpe = ExtResource("6_8rk5l")
 libraries/Golpe2 = ExtResource("7_uka68")
 libraries/GolpeCabeza = ExtResource("8_jyf3a")
@@ -103,6 +111,8 @@ libraries/Idile = ExtResource("13_fjtxb")
 libraries/Lateral = ExtResource("14_m682x")
 libraries/Levantarse = ExtResource("15_to22c")
 libraries/Patada = ExtResource("16_rakg3")
+libraries/RodadaDer = ExtResource("20_ehqnp")
+libraries/RodadaIzq = ExtResource("21_clcr1")
 libraries/Sprint = ExtResource("17_w6wan")
 libraries/Volar = ExtResource("18_nockf")
 libraries/Walk = ExtResource("19_e2vec")

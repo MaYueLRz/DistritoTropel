@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://d3afiuwi2mwhi" path="res://Animaciones y Personajes/stacked_brick_wall_diff_2k.jpg" id="12_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://cie58inig4ibx" path="res://Animaciones y Personajes/imagen.jpeg" id="13_w48qg"]
 [ext_resource type="PackedScene" uid="uid://uwtbrr8ouen4" path="res://Animaciones y Personajes/Mall+2.glb" id="16_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://cotoh0pxtjsdf" path="res://personaje_chito.tscn" id="17_yaehf"]
 [ext_resource type="Script" uid="uid://osphsfcsjqqm" path="res://cuenta_atras.gd" id="20_82xsv"]
 [ext_resource type="Script" uid="uid://f357vglbvxec" path="res://sonido.gd" id="21_getpj"]
 [ext_resource type="Script" uid="uid://chdkyrkytxyty" path="res://destello.gd" id="22_d13ii"]
@@ -155,20 +156,15 @@ surface_material_override/0 = SubResource("CajaMat")
 shape = SubResource("CajaForma")
 
 [node name="Personaje" parent="." unique_id=21036145 node_paths=PackedStringArray("camara", "rival") groups=["jugador1"] instance=ExtResource("4_cegan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.414454)
 camara = NodePath("../CameraRig/SpringArm3D/Camera3D")
 rival = NodePath("../Personaje2")
-
-[node name="Personaje2" parent="." unique_id=1763823308 node_paths=PackedStringArray("camara", "rival") groups=["jugador2"] instance=ExtResource("4_cegan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
-camara = NodePath("../CameraRig/SpringArm3D/Camera3D")
-sufijo = "_p2"
-rival = NodePath("../Personaje")
 
 [node name="CameraRig" type="Node3D" parent="." unique_id=1678426921 node_paths=PackedStringArray("objetivo", "rival")]
 visible = false
 script = ExtResource("1_lquwl")
 objetivo = NodePath("../Personaje")
-rival = NodePath("../Personaje2")
+rival = NodePath("")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=733668452]
 
@@ -216,3 +212,9 @@ script = ExtResource("23_1u8w0")
 
 [node name="CamaraCombate" parent="." unique_id=1522905017 instance=ExtResource("24_1u8w0")]
 fov = 55.0
+
+[node name="Personaje2" parent="." unique_id=611058712 node_paths=PackedStringArray("camara", "rival") groups=["jugador2"] instance=ExtResource("17_yaehf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.780874)
+camara = NodePath("../CameraRig/SpringArm3D/Camera3D")
+sufijo = "_p2"
+rival = NodePath("../Personaje")

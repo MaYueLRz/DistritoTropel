@@ -25,6 +25,7 @@ var levantandose = false
 @export var danio_onda = 0
 @export var empuje_onda = 12.0
 var onda_usada = false
+var armadura = false
 
 var cuadros_prueba = 0
 
@@ -261,6 +262,10 @@ func pintar(mat):
 
 func recibir_golpe(info):
 	if derribado or levantandose:
+		return
+	if armadura and info.get("distancia", false):
+		$Salud.recibir_golpe(info.get("danio", 0))
+		destellar()
 		return
 	var imparable = info.get("imparable", false)
 	var parado = bloqueando and not imparable
