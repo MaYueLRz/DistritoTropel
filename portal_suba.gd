@@ -1,11 +1,6 @@
 extends Node3D
 
-# Arena del Portal de Suba (localidad Suba).
-# Se instancia dentro de main.tscn. Al entrar a la escena hace tres cosas:
-# quita lo de la arena vieja, le pone el cielo nublado de Bogotá y su luz a la escena,
-# y le dice a la cámara hasta dónde puede alejarse.
-
-# Nodos de la arena vieja (Plaza Imperial) que esta arena reemplaza.
+#
 @export var quitar = ["Suelo", "MuroArena", "AvenidaSuba", "Plaza Imperial"]
 
 # --- Cielo nublado (imagen 360° con nubes) ---

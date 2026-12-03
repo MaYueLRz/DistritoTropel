@@ -54,6 +54,8 @@ func _physics_process(delta):
 				print("combate terminado: campeón jugador ", campeon)
 				combate_terminado.emit(campeon)
 		return
+	if get_tree().paused:
+		return
 
 	tiempo = maxf(tiempo - delta, 0.0)
 	if tiempo <= 0.001:
