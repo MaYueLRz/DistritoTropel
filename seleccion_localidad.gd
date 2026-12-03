@@ -150,10 +150,9 @@ func mostrar_lugares(lista):
 
 func ir_a(i):
 	var lugar = lugares_actuales[i]
-	var juego = get_node_or_null("/root/Juego")
-	if juego:
-		juego.lugar = lugar[0]
-	get_tree().change_scene_to_file(lugar[1])
+	Juego.lugar = lugar[0]
+	Juego.escena_destino = lugar[1]
+	get_tree().change_scene_to_file("res://pantalla_carga.tscn")
 
 
 func poner(cancion):

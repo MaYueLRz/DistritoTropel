@@ -22,7 +22,10 @@ func _ready():
 	$Botones/Jugar.grab_focus()
 	flotar_logo()
 func jugar():
-	get_tree().change_scene_to_file("res://seleccion_localidad.tscn")
+	Juego.localidad = "Bogotá"
+	Juego.lugar = "Escoge tu localidad"
+	Juego.escena_destino = "res://seleccion_localidad.tscn"
+	get_tree().change_scene_to_file("res://pantalla_carga.tscn")
 func  salir():
 	get_tree().quit()
 func abrir_controles():

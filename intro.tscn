@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://pwd4jios7tms"]
+
+[ext_resource type="Script" uid="uid://dhvabqilo7dp5" path="res://intro.gd" id="1_ayt76"]
+[ext_resource type="VideoStream" uid="uid://d1kkmj75su1cq" path="res://Animaciones y Personajes/Entrada.ogv" id="1_s2ta7"]
+
+[node name="Intro" type="Control" unique_id=406234052]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ayt76")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1962215478]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_s2ta7")
+autoplay = true
