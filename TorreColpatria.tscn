@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dfw417kxa4ahx"]
 
-[ext_resource type="PackedScene" path="res://hud_juego.tscn" id="1_ntphg"]
+[ext_resource type="PackedScene" uid="uid://dgphakvfvbwlg" path="res://hud_juego.tscn" id="1_ntphg"]
 [ext_resource type="Script" uid="uid://cdh6t7pgjt6gc" path="res://dibujo.gd" id="20_8uf0x"]
 [ext_resource type="Script" uid="uid://bedyj56pipani" path="res://partida.gd" id="20_fafir"]
 [ext_resource type="Script" uid="uid://ddudhcldqdykp" path="res://consumible.gd" id="21_doifd"]

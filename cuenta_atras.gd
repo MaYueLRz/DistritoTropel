@@ -1,8 +1,5 @@
 extends CanvasLayer
-# Entrega20 - cuenta atrás de la ronda: 3, 2, 1, ¡PELEA!
-# Mientras cuenta, los peleadores y la partida quedan quietos y la cámara entra
-# desde lejos y desde arriba hasta el encuadre normal de camera_sigue.gd.
-# No toca personaje.gd, camera_sigue.gd ni partida.gd: solo los apaga y los prende.
+
 
 signal pelea_empezo
 

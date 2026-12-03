@@ -1,4 +1,4 @@
-[gd_scene format=3 ]
+[gd_scene format=3 uid="uid://b6rc2u5q3uc54"]
 
 [ext_resource type="Script" uid="uid://c43r45xkk1kmo" path="res://camera_sigue.gd" id="1_k8i2i"]
 [ext_resource type="Script" uid="uid://cchv43eug6720" path="res://personaje.gd" id="2_xgqsf"]
@@ -101,9 +101,6 @@ transform = Transform3D(-2.6, 0, 0, 0, 2.6, 0, 0, 0, -2.6, 0, 0, 0)
 
 [node name="Golpe" type="Node" parent="Personaje" unique_id=116596377]
 script = ExtResource("4_n70iv")
-tecla = "golpe"
-duracion = 0.4
-recarga = 0.5
 
 [node name="Interactuar" type="Node" parent="Personaje" unique_id=490483727]
 script = ExtResource("5_r8jko")

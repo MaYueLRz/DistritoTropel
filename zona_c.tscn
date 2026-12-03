@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://d1eu4sj7kp4al"]
+[gd_scene format=3 uid="uid://dld4jepuphpck"]
 
 [ext_resource type="Script" uid="uid://c43r45xkk1kmo" path="res://camera_sigue.gd" id="1_cam"]
 [ext_resource type="Script" uid="uid://cchv43eug6720" path="res://personaje.gd" id="2_pj"]

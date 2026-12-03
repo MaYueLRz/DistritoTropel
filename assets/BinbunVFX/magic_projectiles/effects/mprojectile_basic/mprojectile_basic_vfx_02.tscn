@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cjuv2qv4sfd7v"]
+[gd_scene format=3 uid="uid://cjuv2qv4sfd7v"]
 
 [ext_resource type="Script" uid="uid://tb7n6ybv43ch" path="res://assets/BinbunVFX/shared/script/vfx_controller.gd" id="1_hpua8"]
 [ext_resource type="Material" uid="uid://d3osp57gj5727" path="res://assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_basic/mprojectile_basic_02/mprojectile_basic_02_head.tres" id="1_tlefu"]
@@ -181,36 +181,34 @@ _data = {
 &"oneshot": SubResource("Animation_0wdjh")
 }
 
-[node name="MProjectileBasicVFX_02" type="Node3D"]
+[node name="MProjectileBasicVFX_02" type="Node3D" unique_id=74838741]
 script = ExtResource("1_hpua8")
 primary_color = Color(0.8, 0.878431, 1, 1)
 secondary_color = Color(0.411765, 0.752941, 1, 1)
 tertiary_color = Color(0.176471, 0.431373, 1, 1)
 light_color = Color(0.411765, 0.752941, 1, 1)
 
-[node name="Head" type="MeshInstance3D" parent="."]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=1535197746]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.47, 0, 0)
 material_override = ExtResource("1_tlefu")
 mesh = SubResource("SphereMesh_hpua8")
 
-[node name="Trail" type="MeshInstance3D" parent="."]
+[node name="Trail" type="MeshInstance3D" parent="." unique_id=1286115948]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.845, 0, 0)
 material_override = ExtResource("2_tlefu")
 mesh = SubResource("CylinderMesh_hpua8")
 
-[node name="Core" type="MeshInstance3D" parent="."]
+[node name="Core" type="MeshInstance3D" parent="." unique_id=233593967]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.252, 0, 0)
 material_override = ExtResource("3_tlefu")
 mesh = SubResource("SphereMesh_bnfeu")
 
-[node name="Light" type="OmniLight3D" parent="."]
+[node name="Light" type="OmniLight3D" parent="." unique_id=1574718478]
 light_color = Color(0.411765, 0.752941, 1, 1)
 light_energy = 4.0
 script = ExtResource("4_s3xi0")
 base_energy = 4.0
 metadata/_custom_type_script = "uid://bdk8hhttligw"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_0wdjh")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=51713280]
+libraries/ = SubResource("AnimationLibrary_0wdjh")

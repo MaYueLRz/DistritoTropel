@@ -8,7 +8,6 @@
 
 [node name="VFXBigImpact_02" parent="." unique_id=1950283781 instance=ExtResource("1_rusjc")]
 one_shot = true
-speed_scale = 3.0
 
 [node name="VFXHit_01" parent="." unique_id=1851836445 instance=ExtResource("1_6d08j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.691063, 0, 0)

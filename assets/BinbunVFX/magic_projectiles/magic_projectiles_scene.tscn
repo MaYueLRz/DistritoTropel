@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://1hnfjqb3x811"]
+[gd_scene format=3 uid="uid://1hnfjqb3x811"]
 
 [ext_resource type="Texture2D" uid="uid://dq8jkeeag6vov" path="res://assets/BinbunVFX/shared/texture/placeholder.png" id="1_i3yry"]
 [ext_resource type="PackedScene" uid="uid://bjpdybxj6pn7q" path="res://assets/BinbunVFX/magic_projectiles/effects/mprojectile_basic/mprojectile_basic_vfx_01.tscn" id="2_o0fpi"]
@@ -63,17 +63,17 @@ albedo_color = Color(0.866489, 0.931253, 0.944994, 1)
 albedo_texture = ExtResource("1_i3yry")
 uv1_triplanar = true
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=551843190]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=520378264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_7dm0k")
 surface_material_override/0 = SubResource("ShaderMaterial_h2yge")
 
-[node name="Environment" type="Node3D" parent="."]
+[node name="Environment" type="Node3D" parent="." unique_id=2107534670]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1672329829]
 transform = Transform3D(-0.5, -0.663414, -0.55667, -5.61943e-08, -0.642788, 0.766044, -0.866025, 0.383022, 0.321394, 0, 2.19112, 0)
 light_color = Color(1, 0.992157, 0.956863, 1)
 light_energy = 1.5
@@ -81,77 +81,77 @@ shadow_enabled = true
 shadow_opacity = 0.5
 shadow_blur = 9.219
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1708406598]
 environment = SubResource("Environment_0xm2m")
 camera_attributes = SubResource("CameraAttributesPractical_0xm2m")
 
-[node name="Ground" type="MeshInstance3D" parent="Environment"]
+[node name="Ground" type="MeshInstance3D" parent="Environment" unique_id=638960999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
 mesh = SubResource("BoxMesh_ig7tw")
 skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="Lights" type="Node3D" parent="Environment"]
+[node name="Lights" type="Node3D" parent="Environment" unique_id=1217367860]
 
-[node name="SpotLight3D1" type="SpotLight3D" parent="Environment/Lights"]
+[node name="SpotLight3D1" type="SpotLight3D" parent="Environment/Lights" unique_id=1124885798]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 10, 1)
 light_energy = 20.0
 spot_range = 18.188
 spot_angle = 40.0
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="Environment/Lights"]
+[node name="SpotLight3D2" type="SpotLight3D" parent="Environment/Lights" unique_id=948741887]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 10, 10, 1)
 light_energy = 20.0
 spot_range = 18.188
 spot_angle = 40.0
 
-[node name="MainCamera" type="Camera3D" parent="."]
+[node name="MainCamera" type="Camera3D" parent="." unique_id=857529883]
 transform = Transform3D(1, 0, 0, 0, 0.766045, 0.642788, 0, -0.642788, 0.766045, 4, 10, 13)
 current = true
 fov = 40.0
 
-[node name="Effects" type="Node3D" parent="."]
+[node name="Effects" type="Node3D" parent="." unique_id=1606708325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Basic" type="Node3D" parent="Effects"]
+[node name="Basic" type="Node3D" parent="Effects" unique_id=1759539448]
 
-[node name="MProjectileBasicVFX_01" parent="Effects/Basic" instance=ExtResource("2_o0fpi")]
+[node name="MProjectileBasicVFX_01" parent="Effects/Basic" unique_id=693480418 instance=ExtResource("2_o0fpi")]
 alpha_cutoff = 0.0
 dither_cutoff = 0.21
 
-[node name="MProjectileBasicVFX_02" parent="Effects/Basic" instance=ExtResource("3_2ebng")]
+[node name="MProjectileBasicVFX_02" parent="Effects/Basic" unique_id=624526121 instance=ExtResource("3_2ebng")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
 
-[node name="MProjectileBasicVFX_03" parent="Effects/Basic" instance=ExtResource("4_bi0ll")]
+[node name="MProjectileBasicVFX_03" parent="Effects/Basic" unique_id=1517134364 instance=ExtResource("4_bi0ll")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 
-[node name="MProjectileBasicVFX_04" parent="Effects/Basic" instance=ExtResource("5_7spl1")]
+[node name="MProjectileBasicVFX_04" parent="Effects/Basic" unique_id=1353909756 instance=ExtResource("5_7spl1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
 
-[node name="Wave" type="Node3D" parent="Effects"]
+[node name="Wave" type="Node3D" parent="Effects" unique_id=1275513720]
 
-[node name="MProjectileWaveVFX_01" parent="Effects/Wave" instance=ExtResource("6_6a1lj")]
+[node name="MProjectileWaveVFX_01" parent="Effects/Wave" unique_id=2014456241 instance=ExtResource("6_6a1lj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 
-[node name="MProjectileWaveVFX_02" parent="Effects/Wave" instance=ExtResource("7_0683b")]
+[node name="MProjectileWaveVFX_02" parent="Effects/Wave" unique_id=822728745 instance=ExtResource("7_0683b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 2)
 
-[node name="MProjectileWaveVFX_03" parent="Effects/Wave" instance=ExtResource("8_b5kau")]
+[node name="MProjectileWaveVFX_03" parent="Effects/Wave" unique_id=1135658327 instance=ExtResource("8_b5kau")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
 
-[node name="MProjectileWaveVFX_04" parent="Effects/Wave" instance=ExtResource("9_113bl")]
+[node name="MProjectileWaveVFX_04" parent="Effects/Wave" unique_id=2075213148 instance=ExtResource("9_113bl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 2)
 
-[node name="Javelin" type="Node3D" parent="Effects"]
+[node name="Javelin" type="Node3D" parent="Effects" unique_id=475717026]
 
-[node name="MProjectileJavelinVFX_01" parent="Effects/Javelin" instance=ExtResource("10_pifpk")]
+[node name="MProjectileJavelinVFX_01" parent="Effects/Javelin" unique_id=1346614720 instance=ExtResource("10_pifpk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
-[node name="MProjectileJavelinVFX_02" parent="Effects/Javelin" instance=ExtResource("11_y4bqm")]
+[node name="MProjectileJavelinVFX_02" parent="Effects/Javelin" unique_id=107873379 instance=ExtResource("11_y4bqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 4)
 
-[node name="MProjectileJavelinVFX_03" parent="Effects/Javelin" instance=ExtResource("12_edatw")]
+[node name="MProjectileJavelinVFX_03" parent="Effects/Javelin" unique_id=1500868175 instance=ExtResource("12_edatw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
 
-[node name="MProjectileJavelinVFX_04" parent="Effects/Javelin" instance=ExtResource("13_74d4x")]
+[node name="MProjectileJavelinVFX_04" parent="Effects/Javelin" unique_id=1815350337 instance=ExtResource("13_74d4x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 4)
