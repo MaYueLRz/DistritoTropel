@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bpy60rw8fc420"]
 
-[ext_resource type="Script" path="res://addons/emberset/vfx_effect.gd" id="1_cr4ob"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_bolt.gdshader" id="2_6eana"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_soft.gdshader" id="3_jne0l"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="4_p7qfj"]
+[ext_resource type="Script" uid="uid://i0710sysl0ar" path="res://addons/emberset/vfx_effect.gd" id="1_cr4ob"]
+[ext_resource type="Shader" uid="uid://dsk75eixde2d4" path="res://addons/emberset/shaders/fx_bolt.gdshader" id="2_6eana"]
+[ext_resource type="Shader" uid="uid://cjwwdtdpafftn" path="res://addons/emberset/shaders/fx_particle_soft.gdshader" id="3_jne0l"]
+[ext_resource type="Shader" uid="uid://c37edwiu87esr" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="4_p7qfj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ybnws"]
 render_priority = 0
@@ -13,16 +13,16 @@ shader_parameter/color_glow = Color(0.45, 0.75, 1, 1)
 shader_parameter/emission = 2.6
 shader_parameter/thickness = 0.03
 shader_parameter/amplitude = 0.2
-shader_parameter/frequency = null
+shader_parameter/frequency = 1.0
 shader_parameter/rate = 26.0
 shader_parameter/strands = 3
-shader_parameter/pin_start = null
+shader_parameter/pin_start = 1.0
 shader_parameter/pin_end = 1.0
-shader_parameter/flicker = null
-shader_parameter/seed = null
+shader_parameter/flicker = 0.3
+shader_parameter/seed = 0.0
 shader_parameter/aspect = 0.275
 shader_parameter/axial = false
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_n0oq2"]
 offsets = PackedFloat32Array(0, 0.35, 0.45, 0.6, 1)
@@ -52,16 +52,16 @@ shader_parameter/color_glow = Color(0.45, 0.75, 1, 1)
 shader_parameter/emission = 2.6
 shader_parameter/thickness = 0.03
 shader_parameter/amplitude = 0.2
-shader_parameter/frequency = null
+shader_parameter/frequency = 1.0
 shader_parameter/rate = 26.0
 shader_parameter/strands = 3
-shader_parameter/pin_start = null
+shader_parameter/pin_start = 1.0
 shader_parameter/pin_end = 1.0
-shader_parameter/flicker = null
-shader_parameter/seed = null
+shader_parameter/flicker = 0.3
+shader_parameter/seed = 0.0
 shader_parameter/aspect = 0.4
 shader_parameter/axial = false
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8f810"]
 direction = Vector3(0, 0, -1)
@@ -81,10 +81,10 @@ shader = ExtResource("3_jne0l")
 shader_parameter/shape = 4
 shader_parameter/emission = 2.2
 shader_parameter/hot = 0.8
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
 shader_parameter/soft_distance = 0.4
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_31dik"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -118,10 +118,10 @@ shader = ExtResource("3_jne0l")
 shader_parameter/shape = 4
 shader_parameter/emission = 2.2
 shader_parameter/hot = 0.8
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
 shader_parameter/soft_distance = 0.6
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kiu31"]
 direction = Vector3(0, 1, 0)
@@ -139,19 +139,19 @@ render_priority = 0
 shader = ExtResource("2_6eana")
 shader_parameter/color_core = Color(1, 1, 1, 1)
 shader_parameter/color_glow = Color(0.45, 0.75, 1, 1)
-shader_parameter/emission = null
+shader_parameter/emission = 2.0
 shader_parameter/thickness = 0.03
 shader_parameter/amplitude = 0.3
-shader_parameter/frequency = null
+shader_parameter/frequency = 1.0
 shader_parameter/rate = 30.0
-shader_parameter/strands = null
-shader_parameter/pin_start = null
+shader_parameter/strands = 2
+shader_parameter/pin_start = 1.0
 shader_parameter/pin_end = 0.0
-shader_parameter/flicker = null
-shader_parameter/seed = null
+shader_parameter/flicker = 0.3
+shader_parameter/seed = 0.0
 shader_parameter/aspect = 0.5
 shader_parameter/axial = false
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_ajw5j"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -181,9 +181,9 @@ shader = ExtResource("4_p7qfj")
 shader_parameter/shape = 2
 shader_parameter/emission = 2.4
 shader_parameter/hot = 0.7
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
-shader_parameter/fade = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_lc8mh"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -221,10 +221,10 @@ render_priority = 0
 shader = ExtResource("4_p7qfj")
 shader_parameter/shape = 3
 shader_parameter/emission = 1.6
-shader_parameter/hot = null
+shader_parameter/hot = 0.0
 shader_parameter/ring_width = 0.07
-shader_parameter/erosion_life = null
-shader_parameter/fade = null
+shader_parameter/erosion_life = 0.5
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_rs1bf"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -344,6 +344,7 @@ metadata/delay = 0.04
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
 material_override = SubResource("ShaderMaterial_3wsws")
 cast_shadow = 0
+emitting = false
 amount = 1
 lifetime = 0.3
 one_shot = true

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://c2g8hg2ilujf8"]
 
-[ext_resource type="Script" uid="uid://cmpof68vvmhk2" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/script/VFXImpactBB.gd" id="1_y4w3v"]
-[ext_resource type="Shader" uid="uid://8mnb5nsi3n2" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_sphere.gdshader" id="2_o38fo"]
-[ext_resource type="Shader" uid="uid://c3vn75lshe3xo" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_slash.gdshader" id="3_htol8"]
-[ext_resource type="Shader" uid="uid://bssccbrmdo0rm" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_core.gdshader" id="4_5olh4"]
-[ext_resource type="Shader" uid="uid://ddaykxb1ucbsl" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/glow.gdshader" id="5_3wfkc"]
-[ext_resource type="Script" uid="uid://bwmucxp58uvvt" path="res://assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="6_2jbkm"]
+[ext_resource type="Script" uid="uid://c34276ptknoff" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/script/VFXImpactBB.gd" id="1_y4w3v"]
+[ext_resource type="Shader" uid="uid://c8sml1o3qeokh" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_sphere.gdshader" id="2_o38fo"]
+[ext_resource type="Shader" uid="uid://fy203hwe78dc" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_slash.gdshader" id="3_htol8"]
+[ext_resource type="Shader" uid="uid://bvndpr8r415ry" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/impact_core.gdshader" id="4_5olh4"]
+[ext_resource type="Shader" uid="uid://ddmayl62l0m78" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/glow.gdshader" id="5_3wfkc"]
+[ext_resource type="Script" uid="uid://dq556s57g2rg" path="res://assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="6_2jbkm"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_e3qgd"]
 noise_type = 2
@@ -687,6 +687,7 @@ lifetime = 0.3
 one_shot = true
 explosiveness = 1.0
 transform_align = 1
+transform_align_channel_filter = 1
 process_material = SubResource("ParticleProcessMaterial_klsww")
 draw_pass_1 = SubResource("QuadMesh_wstbl")
 

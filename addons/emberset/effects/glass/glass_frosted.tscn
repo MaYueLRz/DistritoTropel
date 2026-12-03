@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bv33wab2twggt"]
 
-[ext_resource type="Script" path="res://addons/emberset/vfx_effect.gd" id="1_rk3me"]
+[ext_resource type="Script" uid="uid://i0710sysl0ar" path="res://addons/emberset/vfx_effect.gd" id="1_rk3me"]
 [ext_resource type="Material" path="res://addons/emberset/glass/frosted.tres" id="2_8ujvu"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_42y1t"]

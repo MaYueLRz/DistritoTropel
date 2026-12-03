@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d4fhvhf5dy688"]
 
-[ext_resource type="Script" path="res://addons/emberset/vfx_effect.gd" id="1_ej6yc"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="2_3ujp3"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_soft.gdshader" id="3_yds0n"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_mix.gdshader" id="4_7y38v"]
-[ext_resource type="Texture2D" path="res://addons/emberset/textures/noise_soft.png" id="5_wxo0q"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_distort.gdshader" id="6_2uutl"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_crystal.gdshader" id="7_n6sbd"]
-[ext_resource type="Texture2D" path="res://addons/emberset/textures/noise_cell.png" id="8_bcl8l"]
+[ext_resource type="Script" uid="uid://i0710sysl0ar" path="res://addons/emberset/vfx_effect.gd" id="1_ej6yc"]
+[ext_resource type="Shader" uid="uid://c37edwiu87esr" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="2_3ujp3"]
+[ext_resource type="Shader" uid="uid://cjwwdtdpafftn" path="res://addons/emberset/shaders/fx_particle_soft.gdshader" id="3_yds0n"]
+[ext_resource type="Shader" uid="uid://gumchp5feuia" path="res://addons/emberset/shaders/fx_particle_mix.gdshader" id="4_7y38v"]
+[ext_resource type="Texture2D" uid="uid://cfywcy2dpqir8" path="res://addons/emberset/textures/noise_soft.png" id="5_wxo0q"]
+[ext_resource type="Shader" uid="uid://bpb54tchh7k0l" path="res://addons/emberset/shaders/fx_distort.gdshader" id="6_2uutl"]
+[ext_resource type="Shader" uid="uid://dmeo4n5dliu1v" path="res://addons/emberset/shaders/fx_crystal.gdshader" id="7_n6sbd"]
+[ext_resource type="Texture2D" uid="uid://ddikuh0c6j5pq" path="res://addons/emberset/textures/noise_cell.png" id="8_bcl8l"]
 [ext_resource type="ArrayMesh" path="res://addons/emberset/meshes/spike.tres" id="9_ap264"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1a2p2"]
@@ -16,9 +16,9 @@ shader = ExtResource("2_3ujp3")
 shader_parameter/shape = 1
 shader_parameter/emission = 2.0
 shader_parameter/hot = 0.6
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
-shader_parameter/fade = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_lc7ql"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -95,10 +95,10 @@ render_priority = 0
 shader = ExtResource("2_3ujp3")
 shader_parameter/shape = 3
 shader_parameter/emission = 1.6
-shader_parameter/hot = null
+shader_parameter/hot = 0.0
 shader_parameter/ring_width = 0.14
-shader_parameter/erosion_life = null
-shader_parameter/fade = null
+shader_parameter/erosion_life = 0.5
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_mrxgt"]
 offsets = PackedFloat32Array(0, 0.3, 1)
@@ -149,10 +149,10 @@ shader = ExtResource("3_yds0n")
 shader_parameter/shape = 1
 shader_parameter/emission = 2.4
 shader_parameter/hot = 0.8
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
 shader_parameter/soft_distance = 0.35
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_csagk"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -186,10 +186,10 @@ shader = ExtResource("3_yds0n")
 shader_parameter/shape = 4
 shader_parameter/emission = 2.2
 shader_parameter/hot = 0.8
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
 shader_parameter/soft_distance = 0.63
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_wap71"]
 offsets = PackedFloat32Array(0, 0.3, 1)
@@ -222,12 +222,12 @@ size = Vector2(2.52, 2.52)
 render_priority = 0
 shader = ExtResource("4_7y38v")
 shader_parameter/shape = 5
-shader_parameter/emission = null
-shader_parameter/hot = null
-shader_parameter/ring_width = null
+shader_parameter/emission = 1.5
+shader_parameter/hot = 0.0
+shader_parameter/ring_width = 0.12
 shader_parameter/erosion_life = 0.45
 shader_parameter/noise = ExtResource("5_wxo0q")
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_emv16"]
 offsets = PackedFloat32Array(0, 0.2, 1)
@@ -349,11 +349,11 @@ shader_parameter/noise = ExtResource("5_wxo0q")
 shader_parameter/shape = 0
 shader_parameter/strength = 0.035
 shader_parameter/ring_width = 0.3
-shader_parameter/noise_scale = null
-shader_parameter/scroll = null
-shader_parameter/color = null
-shader_parameter/billboard = null
-shader_parameter/fade = null
+shader_parameter/noise_scale = 1.0
+shader_parameter/scroll = Vector2(0, 0.5)
+shader_parameter/color = Color(1, 1, 1, 0)
+shader_parameter/billboard = true
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_ut7v8"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -387,10 +387,10 @@ shader = ExtResource("3_yds0n")
 shader_parameter/shape = 4
 shader_parameter/emission = 2.2
 shader_parameter/hot = 0.8
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
 shader_parameter/soft_distance = 1.0
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_5vhcu"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -423,10 +423,10 @@ render_priority = 0
 shader = ExtResource("2_3ujp3")
 shader_parameter/shape = 3
 shader_parameter/emission = 1.6
-shader_parameter/hot = null
+shader_parameter/hot = 0.0
 shader_parameter/ring_width = 0.07
-shader_parameter/erosion_life = null
-shader_parameter/fade = null
+shader_parameter/erosion_life = 0.5
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_13x62"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -462,8 +462,8 @@ shader_parameter/noise = ExtResource("8_bcl8l")
 shader_parameter/color_light = Color(0.95, 1, 1, 1)
 shader_parameter/color_dark = Color(0.15, 0.4, 0.9, 1)
 shader_parameter/color_rim = Color(0.5, 0.85, 1, 1)
-shader_parameter/emission = null
-shader_parameter/fade = null
+shader_parameter/emission = 1.2
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_2wvnv"]
 offsets = PackedFloat32Array(0, 0.75, 1)
@@ -580,6 +580,7 @@ metadata/delay = 0.4
 [node name="Drawn3" type="GPUParticles3D" parent="." unique_id=1986789520]
 material_override = SubResource("ShaderMaterial_1a2p2")
 cast_shadow = 0
+emitting = false
 amount = 16
 lifetime = 0.45
 one_shot = true
@@ -608,6 +609,7 @@ metadata/delay = 0.0
 [node name="Collapse2" type="GPUParticles3D" parent="." unique_id=987117629]
 material_override = SubResource("ShaderMaterial_8jax1")
 cast_shadow = 0
+emitting = false
 amount = 1
 lifetime = 0.4
 one_shot = true
@@ -622,6 +624,7 @@ metadata/delay = 0.4
 [node name="Collapse3" type="GPUParticles3D" parent="." unique_id=108722632]
 material_override = SubResource("ShaderMaterial_8jax1")
 cast_shadow = 0
+emitting = false
 amount = 1
 lifetime = 0.4
 one_shot = true
@@ -649,6 +652,7 @@ draw_pass_1 = SubResource("QuadMesh_cylru")
 [node name="OrbFlare" type="GPUParticles3D" parent="." unique_id=2022250931]
 material_override = SubResource("ShaderMaterial_p1kq3")
 cast_shadow = 0
+emitting = false
 amount = 1
 lifetime = 1.3
 one_shot = true
@@ -714,6 +718,7 @@ metadata/delay = 0.42
 [node name="Frost3" type="GPUParticles3D" parent="." unique_id=766519811]
 material_override = SubResource("ShaderMaterial_4yov6")
 cast_shadow = 0
+emitting = false
 amount = 4
 lifetime = 0.6
 one_shot = true

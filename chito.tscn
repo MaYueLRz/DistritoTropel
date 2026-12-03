@@ -22,7 +22,7 @@
 
 [node name="Sketchfab_Scene" unique_id=998206738 instance=ExtResource("1_g5nnh")]
 
-[node name="GeneralSkeleton" parent="Sketchfab_model/0d36d9baa9704677878db7aa7a979aa0_fbx/Object_2/RootNode/Armature/Object_5" parent_id_path=PackedInt32Array(330419398) index="0" unique_id=611712964]
+[node name="GeneralSkeleton" parent="Sketchfab_model/0d36d9baa9704677878db7aa7a979aa0_fbx/Object_2/RootNode/Armature/Object_5" parent_id_path=PackedInt32Array(1783097413) index="0" unique_id=1009338008]
 bones/1/position = Vector3(-0.013860665, 1.3603129, -0.14424726)
 bones/1/rotation = Quaternion(-5.3085387e-08, 0.25214642, 5.2154064e-08, 0.96768916)
 bones/2/rotation = Quaternion(-0.031474743, -5.5442797e-09, -2.0372681e-09, 0.99950457)
@@ -87,7 +87,7 @@ bones/57/rotation = Quaternion(0.10384562, 0.59101534, 0.23923361, -0.7633376)
 bones/58/position = Vector3(-0.2727065, 1.3358167, 0.1716322)
 bones/58/rotation = Quaternion(0.78174406, 0.1756638, 0.31455794, 0.5089909)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=817983353]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1598929533]
 libraries/Bloqueo = ExtResource("2_fvd6k")
 libraries/CaminataTrasera = ExtResource("3_6erdc")
 libraries/Contra = ExtResource("4_sbxf2")

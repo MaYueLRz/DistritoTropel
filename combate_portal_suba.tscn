@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://caunadvxlsd05"]
 
-[ext_resource type="PackedScene" path="res://hud_juego.tscn" id="1_cegan"]
+[ext_resource type="PackedScene" uid="uid://dgphakvfvbwlg" path="res://hud_juego.tscn" id="1_cegan"]
 [ext_resource type="Script" uid="uid://cdh6t7pgjt6gc" path="res://dibujo.gd" id="2_d13ii"]
 [ext_resource type="Script" uid="uid://ddudhcldqdykp" path="res://consumible.gd" id="2_yaehf"]
 [ext_resource type="PackedScene" uid="uid://cta6sleod1bvq" path="res://personaje1.tscn" id="4_cegan"]
@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dwih1ykkb57aj" path="res://camara_combate.tscn" id="24_1u8w0"]
 [ext_resource type="FontFile" uid="uid://c0u24elkd4a8u" path="res://Anton-Regular.ttf" id="27_htxhm"]
 [ext_resource type="PackedScene" uid="uid://cotoh0pxtjsdf" path="res://personaje_chito.tscn" id="99_chito"]
-[ext_resource type="PackedScene" path="res://arenas/portal_suba.tscn" id="99_portal"]
+[ext_resource type="PackedScene" uid="uid://1xotfl4ucssn" path="res://arenas/portal_suba.tscn" id="99_portal"]
 
 [sub_resource type="ProceduralSkyMaterial" id="CieloMat"]
 sky_top_color = Color(0.18039216, 0.2901961, 0.41960785, 1)

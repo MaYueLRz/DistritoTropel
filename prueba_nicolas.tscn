@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://g76pliv8lo3r" path="res://interactuar.gd" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://dasg24n6trd5e" path="res://salud.gd" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://ci6yqha8bh2cx" path="res://muerte.gd" id="12_l5f66"]
-[ext_resource type="PackedScene" path="res://hud.tscn" id="98_hud"]
+[ext_resource type="PackedScene" uid="uid://c2h42w01olufw" path="res://hud.tscn" id="98_hud"]
 [ext_resource type="Script" uid="uid://b3tb2tcvhyb7u" path="res://luchador.gd" id="99_luchador"]
 [ext_resource type="Script" uid="uid://db8j0amuujffm" path="res://prueba_partida_nicolas.gd" id="99_part"]
 

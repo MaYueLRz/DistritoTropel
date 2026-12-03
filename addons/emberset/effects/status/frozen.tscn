@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://0ysigwd4be13"]
 
-[ext_resource type="Script" path="res://addons/emberset/vfx_status.gd" id="1_pldyj"]
+[ext_resource type="Script" uid="uid://p5dj3rvlxmam" path="res://addons/emberset/vfx_status.gd" id="1_pldyj"]
 [ext_resource type="Material" path="res://addons/emberset/overlays/frozen.tres" id="2_q8xxy"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_crystal.gdshader" id="3_l2e3g"]
-[ext_resource type="Texture2D" path="res://addons/emberset/textures/noise_cell.png" id="4_8mray"]
+[ext_resource type="Shader" uid="uid://dmeo4n5dliu1v" path="res://addons/emberset/shaders/fx_crystal.gdshader" id="3_l2e3g"]
+[ext_resource type="Texture2D" uid="uid://ddikuh0c6j5pq" path="res://addons/emberset/textures/noise_cell.png" id="4_8mray"]
 [ext_resource type="ArrayMesh" path="res://addons/emberset/meshes/spike.tres" id="5_33d58"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="6_krviy"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_mix.gdshader" id="7_6p8vm"]
-[ext_resource type="Texture2D" path="res://addons/emberset/textures/noise_soft.png" id="8_f2w18"]
+[ext_resource type="Shader" uid="uid://c37edwiu87esr" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="6_krviy"]
+[ext_resource type="Shader" uid="uid://gumchp5feuia" path="res://addons/emberset/shaders/fx_particle_mix.gdshader" id="7_6p8vm"]
+[ext_resource type="Texture2D" uid="uid://cfywcy2dpqir8" path="res://addons/emberset/textures/noise_soft.png" id="8_f2w18"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l02wf"]
 render_priority = 0
@@ -16,8 +16,8 @@ shader_parameter/noise = ExtResource("4_8mray")
 shader_parameter/color_light = Color(0.95, 1, 1, 1)
 shader_parameter/color_dark = Color(0.15, 0.4, 0.9, 1)
 shader_parameter/color_rim = Color(0.5, 0.85, 1, 1)
-shader_parameter/emission = null
-shader_parameter/fade = null
+shader_parameter/emission = 1.2
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_mid34"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -60,9 +60,9 @@ shader = ExtResource("6_krviy")
 shader_parameter/shape = 1
 shader_parameter/emission = 2.0
 shader_parameter/hot = 0.6
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
-shader_parameter/fade = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_gv625"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -94,12 +94,12 @@ size = Vector2(0.045, 0.045)
 render_priority = 0
 shader = ExtResource("7_6p8vm")
 shader_parameter/shape = 5
-shader_parameter/emission = null
-shader_parameter/hot = null
-shader_parameter/ring_width = null
+shader_parameter/emission = 1.5
+shader_parameter/hot = 0.0
+shader_parameter/ring_width = 0.12
 shader_parameter/erosion_life = 0.45
 shader_parameter/noise = ExtResource("8_f2w18")
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_3udb0"]
 offsets = PackedFloat32Array(0, 0.2, 1)

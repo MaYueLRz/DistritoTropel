@@ -290,7 +290,7 @@ func dibujar_ranuras():
 					draw_string(fuente, Vector2(x + 4, y + lado_ranura - 9),
 						str(tipo).substr(0, 5).to_upper(), HORIZONTAL_ALIGNMENT_CENTER,
 						lado_ranura - 8, 11, Color.BLACK)
-			texto(Vector2(x + (lado_ranura - 16 if izq else 6), y + 15),
+			texto(Vector2(x + (lado_ranura - 16 if izq else 6.0), y + 15),
 				letra_de(el_inv, i), 13, Color.WHITE if lleno else APAGADO)
 
 

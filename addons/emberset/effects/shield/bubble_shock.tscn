@@ -1,37 +1,37 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://cps7cmwuv20y1"]
 
-[ext_resource type="Script" path="res://addons/emberset/vfx_shield.gd" id="1_uuif0"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_shield.gdshader" id="2_8ehdh"]
-[ext_resource type="Texture2D" path="res://addons/emberset/textures/noise_cell.png" id="3_fb1n7"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_bolt.gdshader" id="4_8v8cy"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="5_dtmk7"]
+[ext_resource type="Script" uid="uid://cqqwbtp2jofig" path="res://addons/emberset/vfx_shield.gd" id="1_uuif0"]
+[ext_resource type="Shader" uid="uid://dnuglxbybnx4j" path="res://addons/emberset/shaders/fx_shield.gdshader" id="2_8ehdh"]
+[ext_resource type="Texture2D" uid="uid://ddikuh0c6j5pq" path="res://addons/emberset/textures/noise_cell.png" id="3_fb1n7"]
+[ext_resource type="Shader" uid="uid://dsk75eixde2d4" path="res://addons/emberset/shaders/fx_bolt.gdshader" id="4_8v8cy"]
+[ext_resource type="Shader" uid="uid://c37edwiu87esr" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="5_dtmk7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y7hv3"]
 render_priority = 0
 shader = ExtResource("2_8ehdh")
 shader_parameter/color_rim = Color(0.725, 0.875, 1, 1)
 shader_parameter/color_fill = Color(0.27, 0.48000002, 1, 1)
-shader_parameter/color_hit = null
-shader_parameter/emission = null
-shader_parameter/alpha = null
-shader_parameter/fade = null
-shader_parameter/rim_power = null
-shader_parameter/fill = null
+shader_parameter/color_hit = Color(1, 1, 1, 1)
+shader_parameter/emission = 1.6
+shader_parameter/alpha = 1.0
+shader_parameter/fade = 1.0
+shader_parameter/rim_power = 2.5
+shader_parameter/fill = 0.12
 shader_parameter/pattern = 1
 shader_parameter/pattern_scale = Vector2(18, 9)
 shader_parameter/pattern_strength = 0.8
-shader_parameter/line_width = null
+shader_parameter/line_width = 0.08
 shader_parameter/noise = ExtResource("3_fb1n7")
-shader_parameter/scroll = null
+shader_parameter/scroll = Vector2(0.02, 0.08)
 shader_parameter/scan = 1.0
 shader_parameter/scan_speed = 0.8
-shader_parameter/cut_bottom = null
-shader_parameter/panel = null
-shader_parameter/contact_distance = null
-shader_parameter/hits = null
-shader_parameter/ripple_reach = null
-shader_parameter/ripple_width = null
-shader_parameter/ripple_push = null
+shader_parameter/cut_bottom = 0.0
+shader_parameter/panel = false
+shader_parameter/contact_distance = 0.18
+shader_parameter/hits = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/ripple_reach = 1.4
+shader_parameter/ripple_width = 0.16
+shader_parameter/ripple_push = 0.04
 
 [sub_resource type="SphereMesh" id="SphereMesh_snd81"]
 radius = 1.2
@@ -44,19 +44,19 @@ render_priority = 0
 shader = ExtResource("4_8v8cy")
 shader_parameter/color_core = Color(1, 1, 1, 1)
 shader_parameter/color_glow = Color(0.45, 0.75, 1, 1)
-shader_parameter/emission = null
+shader_parameter/emission = 2.0
 shader_parameter/thickness = 0.03
 shader_parameter/amplitude = 0.3
-shader_parameter/frequency = null
+shader_parameter/frequency = 1.0
 shader_parameter/rate = 30.0
-shader_parameter/strands = null
-shader_parameter/pin_start = null
+shader_parameter/strands = 2
+shader_parameter/pin_start = 1.0
 shader_parameter/pin_end = 0.0
 shader_parameter/flicker = 0.2
-shader_parameter/seed = null
+shader_parameter/seed = 0.0
 shader_parameter/aspect = 0.5
 shader_parameter/axial = false
-shader_parameter/fade = null
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_2ynuj"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -89,9 +89,9 @@ shader = ExtResource("5_dtmk7")
 shader_parameter/shape = 1
 shader_parameter/emission = 2.0
 shader_parameter/hot = 0.6
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
-shader_parameter/fade = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_skx0r"]
 offsets = PackedFloat32Array(0, 0.6, 1)
