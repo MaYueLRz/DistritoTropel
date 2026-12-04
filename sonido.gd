@@ -328,7 +328,7 @@ func _al_pulsar_boton():
 
 # Suena en el personaje o enemigo que lo causa, así se oye de su lado en la pantalla.
 func sonar_en(nodo, clave, tono = 1.0, db = 0.0):
-	if not sonidos.has(clave) or not is_instance_valid(nodo):
+	if not sonidos.has(clave) or not is_instance_valid(nodo) or not is_inside_tree():
 		return
 	var lista = voces_de(nodo)
 	var voz = lista[turno_3d % lista.size()]
@@ -357,7 +357,7 @@ func voces_de(nodo):
 
 
 func sonar_ui(clave, tono = 1.0, db = 0.0):
-	if not sonidos.has(clave):
+	if not sonidos.has(clave) or not is_inside_tree():
 		return
 	var voz = voces_ui[turno_ui % voces_ui.size()]
 	turno_ui += 1

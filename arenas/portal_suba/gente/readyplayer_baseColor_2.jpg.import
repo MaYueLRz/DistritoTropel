@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bi03m0410r514"
-path="res://.godot/imported/readyplayer_baseColor_2.jpg-be86147dd1349f0d747cf83e6edcf754.ctex"
+path.s3tc="res://.godot/imported/readyplayer_baseColor_2.jpg-be86147dd1349f0d747cf83e6edcf754.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "18d22ddce60b4ad569204d4af5199624"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://arenas/portal_suba/gente/readyplayer_baseColor_2.jpg"
-dest_files=["res://.godot/imported/readyplayer_baseColor_2.jpg-be86147dd1349f0d747cf83e6edcf754.ctex"]
+dest_files=["res://.godot/imported/readyplayer_baseColor_2.jpg-be86147dd1349f0d747cf83e6edcf754.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
