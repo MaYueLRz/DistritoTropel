@@ -4,7 +4,12 @@
 [ext_resource type="Script" uid="uid://cdh6t7pgjt6gc" path="res://dibujo.gd" id="2_d13ii"]
 [ext_resource type="Script" uid="uid://ddudhcldqdykp" path="res://consumible.gd" id="2_yaehf"]
 [ext_resource type="PackedScene" uid="uid://cta6sleod1bvq" path="res://personaje1.tscn" id="4_cegan"]
+[ext_resource type="Texture2D" uid="uid://cn0youjs38xh" path="res://Animaciones y Personajes/empanada.png" id="5_23lum"]
+[ext_resource type="Texture2D" uid="uid://eeufylxjtt0q" path="res://Animaciones y Personajes/vive100.png" id="5_1242t"]
 [ext_resource type="Script" uid="uid://bedyj56pipani" path="res://partida.gd" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://c3ll86vde75kp" path="res://Animaciones y Personajes/yox.png" id="6_dh53u"]
+[ext_resource type="Texture2D" uid="uid://by6dh7haa5ctr" path="res://Animaciones y Personajes/mieltertos.png" id="7_cnp13"]
+[ext_resource type="Texture2D" uid="uid://blufxbvab5jkc" path="res://Animaciones y Personajes/refajo.png" id="8_sqvbh"]
 [ext_resource type="PackedScene" uid="uid://cjbpq2tkdqkuo" path="res://menu_pausa.tscn" id="11_2cqfq"]
 [ext_resource type="Script" uid="uid://osphsfcsjqqm" path="res://cuenta_atras.gd" id="20_82xsv"]
 [ext_resource type="Script" uid="uid://f357vglbvxec" path="res://sonido.gd" id="21_getpj"]
@@ -85,11 +90,17 @@ script = ExtResource("2_yaehf")
 tipo = "empanada"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Empanada" unique_id=1164016653]
+visible = false
 mesh = SubResource("CajaMalla")
 surface_material_override/0 = SubResource("CajaMat")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Empanada" unique_id=1638154835]
 shape = SubResource("CajaForma")
+
+[node name="Sprite3D" type="Sprite3D" parent="Cajas/Empanada" unique_id=726587734]
+pixel_size = 0.004
+billboard = 1
+texture = ExtResource("5_23lum")
 
 [node name="Yox" type="Area3D" parent="Cajas" unique_id=2088666963 groups=["interactivos"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3839626, 0.5, 1.6527243)
@@ -97,22 +108,34 @@ script = ExtResource("2_yaehf")
 tipo = "yox"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Yox" unique_id=555286981]
+visible = false
 mesh = SubResource("CajaMalla")
 surface_material_override/0 = SubResource("CajaMat")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Yox" unique_id=1853374285]
 shape = SubResource("CajaForma")
 
+[node name="Sprite3D" type="Sprite3D" parent="Cajas/Yox" unique_id=1049700133]
+pixel_size = 0.004
+billboard = 1
+texture = ExtResource("6_dh53u")
+
 [node name="Mieltertos" type="Area3D" parent="Cajas" unique_id=2028983593 groups=["interactivos"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -2)
 script = ExtResource("2_yaehf")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Mieltertos" unique_id=288967914]
+visible = false
 mesh = SubResource("CajaMalla")
 surface_material_override/0 = SubResource("CajaMat")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Mieltertos" unique_id=701891069]
 shape = SubResource("CajaForma")
+
+[node name="Sprite3D" type="Sprite3D" parent="Cajas/Mieltertos" unique_id=1759381495]
+pixel_size = 0.004
+billboard = 1
+texture = ExtResource("7_cnp13")
 
 [node name="Refajo" type="Area3D" parent="Cajas" unique_id=1402766199 groups=["interactivos"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 3)
@@ -120,11 +143,17 @@ script = ExtResource("2_yaehf")
 tipo = "refajo"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Refajo" unique_id=109358859]
+visible = false
 mesh = SubResource("CajaMalla")
 surface_material_override/0 = SubResource("CajaMat")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Refajo" unique_id=656420938]
 shape = SubResource("CajaForma")
+
+[node name="Sprite3D" type="Sprite3D" parent="Cajas/Refajo" unique_id=1154001930]
+pixel_size = 0.004
+billboard = 1
+texture = ExtResource("8_sqvbh")
 
 [node name="Vive100" type="Area3D" parent="Cajas" unique_id=422672177 groups=["interactivos"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15527868, 0.5, -0.02583313)
@@ -132,11 +161,17 @@ script = ExtResource("2_yaehf")
 tipo = "vive100"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Vive100" unique_id=295963366]
+visible = false
 mesh = SubResource("BoxMesh_g7w54")
 surface_material_override/0 = SubResource("StandardMaterial3D_1242t")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Vive100" unique_id=660765359]
 shape = SubResource("BoxShape3D_yok2d")
+
+[node name="Sprite3D" type="Sprite3D" parent="Cajas/Vive100" unique_id=3102548]
+pixel_size = 0.004
+billboard = 1
+texture = ExtResource("5_1242t")
 
 [node name="Personaje" parent="." unique_id=21036145 node_paths=PackedStringArray("rival") groups=["jugador1"] instance=ExtResource("4_cegan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)

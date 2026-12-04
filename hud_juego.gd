@@ -43,6 +43,7 @@ const COLOR_ITEM = {
 	"yox": Color("ff7a00"),
 	"mieltertos": Color("01fd99"),
 	"empanada": Color("d08a3a"),
+	"vive100": Color("2fb34a"),
 }
 
 # ================= SE AJUSTA EN EL INSPECTOR =================

@@ -32,6 +32,9 @@ const CAMBIO_TONO = {
 	"dano": 0.05, "paso": 0.12,
 }
 
+# Formatos que se buscan, en este orden
+const EXTENSIONES = [".wav", ".mp3", ".ogg"]
+
 # Mismos números que personaje.gd (enum Estado) y golpe.gd (enum Estado).
 const CAMINAR = 1
 const CORRER = 2
@@ -104,11 +107,13 @@ func crear_buses():
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), volumen_sfx)
 
 
+# Busca el sonido en .wav, .mp3 u .ogg y usa el primero que exista
 func cargar(nombre):
-	var ruta = carpeta + nombre + ".wav"
-	if ResourceLoader.exists(ruta):
-		return load(ruta)
-	print("sonido: falta ", ruta)
+	for extension in EXTENSIONES:
+		var ruta = carpeta + nombre + extension
+		if ResourceLoader.exists(ruta):
+			return load(ruta)
+	print("sonido: falta ", carpeta, nombre, " (wav, mp3 u ogg)")
 	return null
 
 
@@ -127,11 +132,14 @@ func cargar_sonidos():
 			sonidos[clave] = mezcla
 
 
+# Hace que la música y el ambiente se repitan, sea cual sea el formato
 func con_bucle(flujo):
 	if flujo is AudioStreamWAV:
 		flujo.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		flujo.loop_begin = 0
 		flujo.loop_end = int(round(flujo.get_length() * flujo.mix_rate))
+	elif flujo is AudioStreamMP3 or flujo is AudioStreamOggVorbis:
+		flujo.loop = true
 	return flujo
 
 
