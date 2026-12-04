@@ -1,20 +1,20 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c5lmgt5eubigu"]
 
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_glass.gdshader" id="1_a5574"]
-[ext_resource type="Texture2D" path="res://addons/emberset/textures/noise_soft.png" id="2_v6m57"]
+[ext_resource type="Shader" uid="uid://cbb02m5oa2g1r" path="res://addons/emberset/shaders/fx_glass.gdshader" id="1_a5574"]
+[ext_resource type="Texture2D" uid="uid://cfywcy2dpqir8" path="res://addons/emberset/textures/noise_soft.png" id="2_v6m57"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_a5574")
 shader_parameter/noise = ExtResource("2_v6m57")
 shader_parameter/noise_scale = 6.0
-shader_parameter/tint = null
+shader_parameter/tint = Color(0.9, 0.97, 1, 0.15)
 shader_parameter/blur = 3.0
 shader_parameter/frost = 1.0
 shader_parameter/frost_softness = 0.5
-shader_parameter/edge_frost = null
+shader_parameter/edge_frost = 0.0
 shader_parameter/frost_color = Color(0.92, 0.96, 1, 0.22)
 shader_parameter/frost_blur = 1.0
 shader_parameter/distortion = 0.004
-shader_parameter/rim = null
-shader_parameter/fade = null
+shader_parameter/rim = 0.25
+shader_parameter/fade = 1.0

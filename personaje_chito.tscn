@@ -8,8 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://dsbj3443hx0xe" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/effects/big_impact/vfx_big_impact_02.tscn" id="6_rtp17"]
 [ext_resource type="Script" uid="uid://dasg24n6trd5e" path="res://salud.gd" id="7_repig"]
 [ext_resource type="Script" uid="uid://b7t31jk5uxfne" path="res://hitbox.gd" id="8_mdv3t"]
-[ext_resource type="PackedScene" path="res://addons/emberset/effects/shield/bubble_shock.tscn" id="9_6sctv"]
+[ext_resource type="PackedScene" uid="uid://cps7cmwuv20y1" path="res://addons/emberset/effects/shield/bubble_shock.tscn" id="9_6sctv"]
 [ext_resource type="PackedScene" uid="uid://b6w580aga6rw" path="res://chito.tscn" id="12_dpwag"]
+[ext_resource type="Script" uid="uid://cr0husmn1gh60" path="res://dash.gd" id="13_ai576"]
+[ext_resource type="AnimationLibrary" uid="uid://bfrsxgurcuf62" path="res://Animaciones y Personajes/Run.fbx" id="13_nroqe"]
 [ext_resource type="Script" uid="uid://cqiqofyc2arxq" path="res://hechizo.gd" id="31_ou0o0"]
 [ext_resource type="PackedScene" uid="uid://2ccsh0hflypr" path="res://proyectil.tscn" id="32_swxo7"]
 
@@ -68,5 +70,12 @@ proyectil = ExtResource("32_swxo7")
 
 [node name="Modelo" parent="." unique_id=998206738 instance=ExtResource("12_dpwag")]
 transform = Transform3D(-0.67, 0, -5.857326e-08, 0, 0.67, 0, 5.857326e-08, 0, -0.67, 0, 0, 0)
+
+[node name="AnimationPlayer" parent="Modelo" index="1" unique_id=2083161879]
+libraries/Run = ExtResource("13_nroqe")
+
+[node name="Dash" type="Node" parent="." unique_id=108234363]
+script = ExtResource("13_ai576")
+anim_frente = "Run/mixamo_com"
 
 [editable path="Modelo"]

@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://xf5w577ylj53" path="res://Animaciones y Personajes/marco_grafiti.png" id="10_jqngb"]
 [ext_resource type="Texture2D" uid="uid://bthwu4d4xt5eu" path="res://Animaciones y Personajes/logo.png" id="11_jr5g6"]
 [ext_resource type="Script" uid="uid://c43r45xkk1kmo" path="res://camera_sigue.gd" id="12_8ljxj"]
-[ext_resource type="PackedScene" path="res://hud_juego.tscn" id="13_p5tuu"]
+[ext_resource type="PackedScene" uid="uid://dgphakvfvbwlg" path="res://hud_juego.tscn" id="13_p5tuu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e50jh"]
 shader = ExtResource("3_3ibof")
@@ -98,11 +98,9 @@ size = Vector3(30, 0.2, 30)
 
 [node name="Prueba Personajes" type="Node3D" unique_id=1697072675]
 
-[node name="Personaje2" parent="." unique_id=21036145 node_paths=PackedStringArray("camara", "rival") groups=["jugador2"] instance=ExtResource("1_rd5hi")]
+[node name="Personaje2" parent="." unique_id=21036145 groups=["jugador2"] instance=ExtResource("1_rd5hi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
-camara = NodePath("")
 sufijo = "_p2"
-rival = NodePath("")
 
 [node name="MenuPausa" type="CanvasLayer" parent="." unique_id=1295136192]
 layer = 10

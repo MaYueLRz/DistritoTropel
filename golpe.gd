@@ -36,7 +36,7 @@ enum Estado { LISTA, WINDUP, ACTIVE, RECOVERY }
 @export var ventana = 22
 
 @onready var pj = get_parent()
-@onready var anim = pj.get_node("Modelo/AnimationPlayer")
+@onready var anim = pj.get_node("Modelo").find_child("AnimationPlayer", true, false)
 @onready var hitbox = pj.get_node("Hitbox")
 
 var estado = Estado.LISTA

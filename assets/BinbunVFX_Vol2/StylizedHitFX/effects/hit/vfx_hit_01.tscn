@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dbxojkr0k7vsg"]
 
-[ext_resource type="Script" uid="uid://cmpof68vvmhk2" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/script/VFXImpactBB.gd" id="1_uno15"]
-[ext_resource type="Shader" uid="uid://ddaykxb1ucbsl" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/glow.gdshader" id="3_7ctnx"]
-[ext_resource type="Shader" uid="uid://dkenjalb0a7f6" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/streaks.gdshader" id="4_05nkx"]
-[ext_resource type="Script" uid="uid://bwmucxp58uvvt" path="res://assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="5_6dt2h"]
-[ext_resource type="Shader" uid="uid://n0hv5j1ofiye" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/flare.gdshader" id="6_x23ew"]
-[ext_resource type="Shader" uid="uid://bndvdknhjeps4" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/four_point_star.gdshader" id="7_7ctnx"]
+[ext_resource type="Script" uid="uid://c34276ptknoff" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/script/VFXImpactBB.gd" id="1_uno15"]
+[ext_resource type="Shader" uid="uid://ddmayl62l0m78" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/glow.gdshader" id="3_7ctnx"]
+[ext_resource type="Shader" uid="uid://bnsrdxsgf46cp" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/streaks.gdshader" id="4_05nkx"]
+[ext_resource type="Script" uid="uid://dq556s57g2rg" path="res://assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="5_6dt2h"]
+[ext_resource type="Shader" uid="uid://cw7t5x7v2omsp" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/flare.gdshader" id="6_x23ew"]
+[ext_resource type="Shader" uid="uid://baju5bat2hl8m" path="res://assets/BinbunVFX_Vol2/StylizedHitFX/shader/four_point_star.gdshader" id="7_7ctnx"]
 
 [sub_resource type="Animation" id="Animation_ffe1e"]
 length = 0.001
@@ -396,6 +396,7 @@ lifetime = 0.3
 one_shot = true
 explosiveness = 0.9
 transform_align = 1
+transform_align_channel_filter = 1
 process_material = SubResource("ParticleProcessMaterial_kn1xq")
 draw_pass_1 = SubResource("QuadMesh_o2nyg")
 
@@ -417,6 +418,7 @@ lifetime = 0.7
 one_shot = true
 explosiveness = 0.5
 transform_align = 1
+transform_align_channel_filter = 1
 process_material = SubResource("ParticleProcessMaterial_aaoak")
 draw_pass_1 = SubResource("QuadMesh_lg0dv")
 

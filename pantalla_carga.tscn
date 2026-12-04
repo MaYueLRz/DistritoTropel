@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://bk83q1k65ykj8"]
+
+[ext_resource type="Script" uid="uid://bei0kbnunhg3o" path="res://pantalla_carga.gd" id="1_t8vtf"]
+[ext_resource type="Texture2D" uid="uid://bvxdq8ynuxtnj" path="res://Animaciones y Personajes/fondo_selector.png" id="2_pn82s"]
+[ext_resource type="Texture2D" uid="uid://cgyl5qksmfxx8" path="res://Animaciones y Personajes/barra_fondo.png" id="2_rkrrl"]
+[ext_resource type="Texture2D" uid="uid://2ukwwd87pfb0" path="res://Animaciones y Personajes/barra_marco.png" id="3_k74ur"]
+[ext_resource type="Texture2D" uid="uid://8oydd61go3nt" path="res://Animaciones y Personajes/barra_relleno.png" id="4_dhmsh"]
+[ext_resource type="Texture2D" uid="uid://cfydrmn6x241b" path="res://Animaciones y Personajes/bus_grande.png" id="5_k74ur"]
+[ext_resource type="FontFile" uid="uid://c0u24elkd4a8u" path="res://Anton-Regular.ttf" id="6_dhmsh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pn82s"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.18039216, 0.20392157, 0.2509804, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.06666667, 0.06666667, 0.06666667, 1)
+
+[node name="PantallaCarga" type="Control" unique_id=77124227]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t8vtf")
+
+[node name="Fondo" type="TextureRect" parent="." unique_id=1595449467]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_pn82s")
+expand_mode = 1
+
+[node name="Oscuro" type="ColorRect" parent="." unique_id=244051861]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06666667, 0.06666667, 0.06666667, 0.5882353)
+
+[node name="Localidad" type="Label" parent="." unique_id=1498875969]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 100.0
+offset_right = 860.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(1, 0.78039217, 0.17254902, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("6_dhmsh")
+theme_override_font_sizes/font_size = 96
+text = "SUBA
+"
+
+[node name="Lugar" type="Label" parent="." unique_id=704865080]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 230.0
+offset_right = 866.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(0.23921569, 0.8392157, 0.9607843, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("6_dhmsh")
+theme_override_font_sizes/font_size = 36
+text = "PORTAL SUBA
+"
+
+[node name="Consejos" type="PanelContainer" parent="." unique_id=1346781185]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 320.0
+offset_right = 680.0
+offset_bottom = 470.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pn82s")
+
+[node name="VBox" type="VBoxContainer" parent="Consejos" unique_id=1209426206]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Consejos/VBox" unique_id=438783863]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78039217, 0.17254902, 1)
+theme_override_fonts/font = ExtResource("6_dhmsh")
+theme_override_font_sizes/font_size = 22
+text = "CONSEJOS DEL PARCHE"
+
+[node name="Texto" type="Label" parent="Consejos/VBox" unique_id=723936210]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9019608, 0.7882353, 1)
+theme_override_fonts/font = ExtResource("6_dhmsh")
+theme_override_font_sizes/font_size = 20
+
+[node name="Barra" type="TextureProgressBar" parent="." unique_id=2091729130]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 560.0
+offset_right = 1096.0
+offset_bottom = 604.0
+nine_patch_stretch = true
+texture_under = ExtResource("2_rkrrl")
+texture_over = ExtResource("3_k74ur")
+texture_progress = ExtResource("4_dhmsh")
+
+[node name="Bus" type="TextureRect" parent="." unique_id=2064136735]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 494.0
+offset_right = 296.0
+offset_bottom = 560.0
+texture = ExtResource("5_k74ur")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Cargando" type="Label" parent="." unique_id=1816905718]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 520.0
+offset_right = 61.0
+offset_bottom = 543.0
+theme_override_colors/font_color = Color(0.9490196, 0.9019608, 0.7882353, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("6_dhmsh")
+theme_override_font_sizes/font_size = 28
+text = "CARGANDO"
+
+[node name="Porcentaje" type="Label" parent="." unique_id=894812685]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 516.0
+offset_right = 1096.0
+offset_bottom = 556.0
+theme_override_colors/font_color = Color(1, 0.78039217, 0.17254902, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("6_dhmsh")
+theme_override_font_sizes/font_size = 28
+text = "0%"
+horizontal_alignment = 2

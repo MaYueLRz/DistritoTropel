@@ -1,23 +1,23 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dqlji30npt662"]
 
-[ext_resource type="Script" path="res://addons/emberset/vfx_effect.gd" id="1_wd0mx"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_soft.gdshader" id="2_le2ek"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_surface_add.gdshader" id="3_k7h61"]
-[ext_resource type="Texture2D" path="res://addons/emberset/textures/noise_wisp.png" id="4_21gql"]
-[ext_resource type="Texture2D" path="res://addons/emberset/textures/noise_soft.png" id="5_m7m81"]
+[ext_resource type="Script" uid="uid://i0710sysl0ar" path="res://addons/emberset/vfx_effect.gd" id="1_wd0mx"]
+[ext_resource type="Shader" uid="uid://cjwwdtdpafftn" path="res://addons/emberset/shaders/fx_particle_soft.gdshader" id="2_le2ek"]
+[ext_resource type="Shader" uid="uid://dyrv4idl4s4ed" path="res://addons/emberset/shaders/fx_surface_add.gdshader" id="3_k7h61"]
+[ext_resource type="Texture2D" uid="uid://b3cj7i8ouqaw5" path="res://addons/emberset/textures/noise_wisp.png" id="4_21gql"]
+[ext_resource type="Texture2D" uid="uid://cfywcy2dpqir8" path="res://addons/emberset/textures/noise_soft.png" id="5_m7m81"]
 [ext_resource type="ArrayMesh" path="res://addons/emberset/meshes/comet.tres" id="6_fvm4p"]
-[ext_resource type="Shader" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="7_5dw6n"]
+[ext_resource type="Shader" uid="uid://c37edwiu87esr" path="res://addons/emberset/shaders/fx_particle_add.gdshader" id="7_5dw6n"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5gf4p"]
 render_priority = 0
 shader = ExtResource("2_le2ek")
 shader_parameter/shape = 0
 shader_parameter/emission = 1.0
-shader_parameter/hot = null
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
-shader_parameter/soft_distance = 0.44999999999999996
-shader_parameter/fade = null
+shader_parameter/hot = 0.0
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
+shader_parameter/soft_distance = 0.45
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_gs8lr"]
 offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
@@ -48,31 +48,31 @@ shader_parameter/color_core = Color(1, 0.93, 0.7, 1)
 shader_parameter/color_mid = Color(1, 0.5, 0.08, 1)
 shader_parameter/color_edge = Color(0.8, 0.1, 0.02, 1)
 shader_parameter/emission = 1.0
-shader_parameter/alpha = null
-shader_parameter/fade = null
-shader_parameter/uv_mode = null
-shader_parameter/swirl = null
+shader_parameter/alpha = 1.0
+shader_parameter/fade = 1.0
+shader_parameter/uv_mode = 0
+shader_parameter/swirl = 0.0
 shader_parameter/scale_a = Vector2(2, 0.6)
 shader_parameter/scroll_a = Vector2(0.15, 1.8)
 shader_parameter/scale_b = Vector2(3, 1)
 shader_parameter/scroll_b = Vector2(-0.2, 1.2)
 shader_parameter/distort = 0.2
 shader_parameter/blend_b = 0.5
-shader_parameter/fade_x = null
+shader_parameter/fade_x = 0.0
 shader_parameter/fade_top = 0.8
-shader_parameter/fade_bottom = null
-shader_parameter/taper = null
-shader_parameter/ring = null
+shader_parameter/fade_bottom = 0.0
+shader_parameter/taper = 0.0
+shader_parameter/ring = Vector2(0, 0)
 shader_parameter/gain = 1.7
 shader_parameter/erosion = 0.1
-shader_parameter/erosion_life = null
+shader_parameter/erosion_life = 0.0
 shader_parameter/softness = 0.2
 shader_parameter/ramp_width = 0.75
-shader_parameter/fresnel = null
-shader_parameter/billboard = null
-shader_parameter/sweep = null
-shader_parameter/sweep_head = null
-shader_parameter/edge_bias = null
+shader_parameter/fresnel = 0.0
+shader_parameter/billboard = false
+shader_parameter/sweep = 0.0
+shader_parameter/sweep_head = 0.6
+shader_parameter/edge_bias = 0.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iket4"]
 render_priority = 0
@@ -83,31 +83,31 @@ shader_parameter/color_core = Color(1, 0.93, 0.7, 1)
 shader_parameter/color_mid = Color(1, 0.71500003, 0.39, 1)
 shader_parameter/color_edge = Color(1, 0.5, 0.08, 1)
 shader_parameter/emission = 0.9
-shader_parameter/alpha = null
-shader_parameter/fade = null
-shader_parameter/uv_mode = null
-shader_parameter/swirl = null
+shader_parameter/alpha = 1.0
+shader_parameter/fade = 1.0
+shader_parameter/uv_mode = 0
+shader_parameter/swirl = 0.0
 shader_parameter/scale_a = Vector2(1, 0.5)
 shader_parameter/scroll_a = Vector2(0, 2.2)
-shader_parameter/scale_b = null
-shader_parameter/scroll_b = null
-shader_parameter/distort = null
+shader_parameter/scale_b = Vector2(2, 2)
+shader_parameter/scroll_b = Vector2(0.1, 0.6)
+shader_parameter/distort = 0.1
 shader_parameter/blend_b = 0.2
-shader_parameter/fade_x = null
+shader_parameter/fade_x = 0.0
 shader_parameter/fade_top = 0.9
-shader_parameter/fade_bottom = null
-shader_parameter/taper = null
-shader_parameter/ring = null
+shader_parameter/fade_bottom = 0.0
+shader_parameter/taper = 0.0
+shader_parameter/ring = Vector2(0, 0)
 shader_parameter/gain = 1.6
 shader_parameter/erosion = 0.05
-shader_parameter/erosion_life = null
+shader_parameter/erosion_life = 0.0
 shader_parameter/softness = 0.6
 shader_parameter/ramp_width = 1.0
 shader_parameter/fresnel = -2.5
-shader_parameter/billboard = null
-shader_parameter/sweep = null
-shader_parameter/sweep_head = null
-shader_parameter/edge_bias = null
+shader_parameter/billboard = false
+shader_parameter/sweep = 0.0
+shader_parameter/sweep_head = 0.6
+shader_parameter/edge_bias = 0.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_73b3d"]
 render_priority = 0
@@ -118,31 +118,31 @@ shader_parameter/color_core = Color(1, 0.93, 0.7, 1)
 shader_parameter/color_mid = Color(1, 0.5, 0.08, 1)
 shader_parameter/color_edge = Color(0.8, 0.1, 0.02, 1)
 shader_parameter/emission = 1.15
-shader_parameter/alpha = null
-shader_parameter/fade = null
-shader_parameter/uv_mode = null
-shader_parameter/swirl = null
+shader_parameter/alpha = 1.0
+shader_parameter/fade = 1.0
+shader_parameter/uv_mode = 0
+shader_parameter/swirl = 0.0
 shader_parameter/scale_a = Vector2(1, 0.7)
 shader_parameter/scroll_a = Vector2(0, 1.1)
 shader_parameter/scale_b = Vector2(1.6, 1.2)
 shader_parameter/scroll_b = Vector2(0.15, 0.8)
 shader_parameter/distort = 0.18
-shader_parameter/blend_b = null
+shader_parameter/blend_b = 0.5
 shader_parameter/fade_x = 0.4
 shader_parameter/fade_top = 0.75
 shader_parameter/fade_bottom = 0.12
 shader_parameter/taper = 0.55
-shader_parameter/ring = null
-shader_parameter/gain = null
+shader_parameter/ring = Vector2(0, 0)
+shader_parameter/gain = 1.0
 shader_parameter/erosion = 0.12
 shader_parameter/erosion_life = 0.4
 shader_parameter/softness = 0.1
 shader_parameter/ramp_width = 0.6
-shader_parameter/fresnel = null
-shader_parameter/billboard = null
-shader_parameter/sweep = null
-shader_parameter/sweep_head = null
-shader_parameter/edge_bias = null
+shader_parameter/fresnel = 0.0
+shader_parameter/billboard = false
+shader_parameter/sweep = 0.0
+shader_parameter/sweep_head = 0.6
+shader_parameter/edge_bias = 0.5
 
 [sub_resource type="Gradient" id="Gradient_mk8re"]
 offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
@@ -183,9 +183,9 @@ shader = ExtResource("7_5dw6n")
 shader_parameter/shape = 1
 shader_parameter/emission = 2.0
 shader_parameter/hot = 0.6
-shader_parameter/ring_width = null
-shader_parameter/erosion_life = null
-shader_parameter/fade = null
+shader_parameter/ring_width = 0.12
+shader_parameter/erosion_life = 0.5
+shader_parameter/fade = 1.0
 
 [sub_resource type="Gradient" id="Gradient_4m6yd"]
 offsets = PackedFloat32Array(0, 0.6, 1)

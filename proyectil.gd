@@ -15,6 +15,7 @@ var ya_golpeo = false
 
 
 func _ready():
+	add_to_group("proyectil")
 	if forma.shape != null:
 		forma.shape = forma.shape.duplicate()
 		if forma.shape is SphereShape3D:
@@ -32,6 +33,11 @@ func _physics_process(delta):
 	if ya_golpeo:
 		return
 	for otra in get_overlapping_areas():
+		if otra.is_in_group("proyectil"):
+			if otra.duenio == duenio:
+				continue
+			chocar(otra)
+			return
 		if not otra.is_in_group("hurtbox"):
 			continue
 		var victima = otra.get_parent()
@@ -57,6 +63,17 @@ func estallar(victima, info):
 	victima.recibir_golpe(info)
 	apagar()
 
+func chocar(otra):
+	ya_golpeo = true
+	if impacto != null:
+		var fx = impacto.instantiate()
+		get_tree().current_scene.add_child(fx)
+		fx.global_position = (global_position + otra.global_position) * 0.5
+		fx.finished.connect(fx.queue_free)
+		fx.play()
+	if otra.has_method("apagar"):
+		otra.apagar()
+	apagar()
 
 func apagar():
 	ya_golpeo = true

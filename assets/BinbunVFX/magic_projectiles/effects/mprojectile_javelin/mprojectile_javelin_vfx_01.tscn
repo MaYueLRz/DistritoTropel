@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://l3mk56ty44tw"]
+[gd_scene format=3 uid="uid://l3mk56ty44tw"]
 
 [ext_resource type="Script" uid="uid://tb7n6ybv43ch" path="res://assets/BinbunVFX/shared/script/vfx_controller.gd" id="1_qaxu2"]
 [ext_resource type="Material" uid="uid://b3ppcxq3y3p73" path="res://assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_javelin/mprojectile_javelin_01/mprojectile_javelin_01_head.tres" id="1_sxntp"]
@@ -182,36 +182,34 @@ _data = {
 &"oneshot": SubResource("Animation_0wdjh")
 }
 
-[node name="MProjectileJavelinVFX_01" type="Node3D"]
+[node name="MProjectileJavelinVFX_01" type="Node3D" unique_id=1383190845]
 script = ExtResource("1_qaxu2")
 primary_color = Color(1, 0.917647, 0.8, 1)
 secondary_color = Color(1, 0.905882, 0, 1)
 tertiary_color = Color(0.996078, 0.756863, 0.27451, 1)
 light_color = Color(1, 0.905882, 0, 1)
 
-[node name="Head" type="MeshInstance3D" parent="."]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=2005513858]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -1.2, 0, 0)
 material_override = ExtResource("1_sxntp")
 mesh = SubResource("SphereMesh_my7gh")
 
-[node name="Trail" type="MeshInstance3D" parent="."]
+[node name="Trail" type="MeshInstance3D" parent="." unique_id=876631655]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -1.2, 0, 0)
 material_override = ExtResource("2_qaxu2")
 mesh = SubResource("CylinderMesh_y5jg5")
 
-[node name="Core" type="MeshInstance3D" parent="."]
+[node name="Core" type="MeshInstance3D" parent="." unique_id=1881984680]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.366978, 0, 0)
 material_override = ExtResource("3_sxntp")
 mesh = SubResource("SphereMesh_qaxu2")
 
-[node name="Light" type="OmniLight3D" parent="."]
+[node name="Light" type="OmniLight3D" parent="." unique_id=170381817]
 light_color = Color(1, 0.905882, 0, 1)
 light_energy = 4.0
 script = ExtResource("4_u0td4")
 base_energy = 4.0
 metadata/_custom_type_script = "uid://bdk8hhttligw"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_0wdjh")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=283038412]
+libraries/ = SubResource("AnimationLibrary_0wdjh")

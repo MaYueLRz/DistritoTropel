@@ -56,8 +56,10 @@ func _on_boton_reiniciar_pressed():
 
 func _on_boton_localidad_pressed():
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://seleccion_localidad.tscn")
-
+	Juego.localidad = "Bogotá"
+	Juego.lugar = "Escoge tu localidad"
+	Juego.escena_destino = "res://seleccion_localidad.tscn"
+	get_tree().change_scene_to_file("res://pantalla_carga.tscn")
 
 func _on_boton_salir_pressed():
 	get_tree().paused = false

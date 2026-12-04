@@ -330,7 +330,7 @@ func _al_pulsar_salir():
 
 
 # El display de adelante de un bus: fondo negro, letras ámbar corriendo.
-func armar_display(vista, campeon):
+func armar_display(_vista, campeon):
 	var caja = Panel.new()
 	var estilo = StyleBoxFlat.new()
 	estilo.bg_color = Color(0.03, 0.03, 0.035)

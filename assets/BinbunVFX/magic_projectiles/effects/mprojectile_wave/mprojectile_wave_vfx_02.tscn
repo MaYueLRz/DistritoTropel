@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://ccq0fkq8mphiq"]
+[gd_scene format=3 uid="uid://ccq0fkq8mphiq"]
 
 [ext_resource type="Script" uid="uid://tb7n6ybv43ch" path="res://assets/BinbunVFX/shared/script/vfx_controller.gd" id="1_br0i1"]
 [ext_resource type="Material" uid="uid://rew6ftjwmm00" path="res://assets/BinbunVFX/magic_projectiles/src/materials/mprojectile_wave/mprojectile_wave_02/mprojectile_wave_02_wave.tres" id="1_j6vj0"]
@@ -214,41 +214,39 @@ _data = {
 &"oneshot": SubResource("Animation_dtgg3")
 }
 
-[node name="MProjectileWaveVFX_02" type="Node3D"]
+[node name="MProjectileWaveVFX_02" type="Node3D" unique_id=403813559]
 script = ExtResource("1_br0i1")
 primary_color = Color(0.8, 0.878431, 1, 1)
 secondary_color = Color(0.411765, 0.752941, 1, 1)
 tertiary_color = Color(0.176471, 0.431373, 1, 1)
 light_color = Color(0.411765, 0.752941, 1, 1)
 
-[node name="Wave_01" type="MeshInstance3D" parent="."]
+[node name="Wave_01" type="MeshInstance3D" parent="." unique_id=638233525]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.5, 0, 0)
 material_override = ExtResource("1_j6vj0")
 mesh = SubResource("CylinderMesh_br0i1")
 
-[node name="Wave_02" type="MeshInstance3D" parent="."]
+[node name="Wave_02" type="MeshInstance3D" parent="." unique_id=1842612154]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.7, 0, 0)
 material_override = ExtResource("1_j6vj0")
 mesh = SubResource("CylinderMesh_necqt")
 
-[node name="Head" type="MeshInstance3D" parent="."]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=644177774]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.72, 0, 0)
 material_override = ExtResource("2_necqt")
 mesh = SubResource("SphereMesh_j6vj0")
 
-[node name="Core" type="MeshInstance3D" parent="."]
+[node name="Core" type="MeshInstance3D" parent="." unique_id=1135641239]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -0.285, 0, 0)
 material_override = ExtResource("3_necqt")
 mesh = SubResource("SphereMesh_br0i1")
 
-[node name="Light" type="OmniLight3D" parent="."]
+[node name="Light" type="OmniLight3D" parent="." unique_id=1054763318]
 light_color = Color(0.411765, 0.752941, 1, 1)
 light_energy = 4.0
 script = ExtResource("4_3rbsi")
 base_energy = 4.0
 metadata/_custom_type_script = "uid://bdk8hhttligw"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_e2thh")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=569381702]
+libraries/ = SubResource("AnimationLibrary_e2thh")
