@@ -20,6 +20,7 @@ static var rondas_ganadas = 0
 # Estas dos se guardan al recargar la escena, por eso son static.
 static var victorias = [0, 0]              # rondas ganadas por el jugador 1 y el 2
 static var ronda = 1
+static var energia_guardada = [0.0, 0.0]   # barra de poder que pasa a la ronda siguiente (poder.gd)
 var ganador = 0
 var como_termino = ""                      # "KO", "tiempo" o "empate"
 var campeon = 0
@@ -53,6 +54,8 @@ func _physics_process(delta):
 				esperando_decision = true
 				print("combate terminado: campeón jugador ", campeon)
 				combate_terminado.emit(campeon)
+		return
+	if get_tree().paused:
 		return
 
 	tiempo = maxf(tiempo - delta, 0.0)
@@ -158,6 +161,7 @@ func cerrar_ronda():
 		if victorias[ganador - 1] >= rondas_para_ganar:
 			campeon = ganador
 			mensaje_final = "GANA EL JUGADOR " + str(ganador)
+	guardar_energia()
 	print("fin de la ronda ", ronda, " · ", como_termino, " · marcador ", victorias[0], " - ", victorias[1])
 	ronda_terminada.emit(ganador, como_termino)
 
@@ -173,10 +177,28 @@ func preparar_combate():
 				salud.reapariciones = reapariciones_por_ronda
 
 
+# Barra de poder: al cerrar la ronda se guarda lo que tenía cada uno (poder.gd se queda con la
+# mitad al arrancar la siguiente). Si el combate ya terminó, no pasa nada a la revancha.
+func guardar_energia():
+	energia_guardada = [0.0, 0.0]
+	if campeon != 0:
+		return
+	for lado in [1, 2]:
+		var pj = get_tree().get_first_node_in_group("jugador" + str(lado))
+		var poder = pj.get_node_or_null("Poder") if pj != null else null
+		if poder != null:
+			energia_guardada[lado - 1] = poder.energia
+
+
+static func guardada_de(lado):
+	return energia_guardada[lado - 1]
+
+
 # Borra el marcador y empieza otro combate desde la ronda 1.
 static func nuevo_combate():
 	victorias = [0, 0]
 	ronda = 1
+	energia_guardada = [0.0, 0.0]
 
 
 func revancha():

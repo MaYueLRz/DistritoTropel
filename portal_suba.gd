@@ -31,7 +31,7 @@ extends Node3D
 @export var brillo = 1.0
 
 # --- Cámara ---
-@export var radio_camara = 19.0       # el pilón y las fachadas quedan a más de 20 m del centro
+@export var radio_camara = 12.5       # las fachadas y las columnas rojas quedan a más de 13 m del centro
 @export var altura_camara = 2.0       # más baja que la normal para que se vea el portal (0 = no tocar)
 @export var altura_mirada = 1.5       # mira un poco más arriba: los peleadores abajo y el portal de fondo
 

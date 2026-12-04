@@ -25,6 +25,7 @@ var levantandose = false
 @export var danio_onda = 0
 @export var empuje_onda = 12.0
 var onda_usada = false
+var armadura = false
 
 var cuadros_prueba = 0
 
@@ -45,6 +46,14 @@ var reloj_sin_bloqueo = 0
 var bloqueando = false
 
 var multiplicador = 1.0
+
+# ---- barra de poder (ver poder.gd) ----
+@export var costo_onda = 20.0            # la onda expansiva al levantarse ahora cuesta poder
+var poder = null
+# El HUD lee esto para llenar la barrita de abajo de la vida (0 a 100)
+var emputez:
+	get:
+		return poder.energia if poder != null else 0.0
 var empuje = Vector3.ZERO
 var accion = ""
 @export var rival: Node3D
@@ -70,6 +79,11 @@ var reloj_guardia_rota = 0
 
 func _ready():
 	mallas = $Modelo.find_children("*", "MeshInstance3D", true, false)
+	poder = get_node_or_null("Poder")
+	if poder == null:
+		poder = load("res://poder.gd").new()
+		poder.name = "Poder"
+		add_child(poder)
 	if sufijo == "":
 		return
 	$Golpe.tecla += sufijo
@@ -102,7 +116,8 @@ func _physics_process(delta):
 
 	if (derribado or levantandose) and not onda_usada \
 		and Input.is_action_just_pressed($Golpe.tecla):
-		onda_expansiva()
+		if poder.gastar(costo_onda):
+			onda_expansiva()
 
 	var quiere_bloquear = Input.is_action_pressed("bloquear" + sufijo) \
 		and not golpeando and reloj_sin_bloqueo == 0 \
@@ -262,6 +277,12 @@ func pintar(mat):
 func recibir_golpe(info):
 	if derribado or levantandose:
 		return
+	if armadura and info.get("distancia", false):
+		var antes = $Salud.vida
+		$Salud.recibir_golpe(info.get("danio", 0))
+		energia_por_golpe(antes - $Salud.vida, false)
+		destellar()
+		return
 	var imparable = info.get("imparable", false)
 	var parado = bloqueando and not imparable
 	var danio = info.get("danio", 0)
@@ -292,7 +313,10 @@ func recibir_golpe(info):
 	var cam = get_viewport().get_camera_3d()
 	if cam and cam.has_method("impacto"):
 		cam.impacto(self, parado)
+	var vida_antes = $Salud.vida
 	$Salud.recibir_golpe(danio)
+	if info.get("danio", 0) > 0:
+		energia_por_golpe(vida_antes - $Salud.vida, parado)
 
 	var desde = info.get("desde", global_position)
 	if fuerza > 0.0:
@@ -305,6 +329,19 @@ func recibir_golpe(info):
 		derribado = true
 		despegado = false
 		onda_usada = false
+
+
+# Pega y recibe llenan la barra de poder: yo (el que recibe) y el rival (el que pegó).
+func energia_por_golpe(real, tapado):
+	if real <= 0 and not tapado:
+		return          # no hizo daño (por ejemplo, estaba en los cuadros de invulnerable)
+	poder.al_recibir(real, tapado)
+	if rival != null and is_instance_valid(rival) and rival.has_method("energia_al_conectar"):
+		rival.energia_al_conectar(real, tapado)
+
+
+func energia_al_conectar(real, tapado):
+	poder.al_conectar(real, tapado)
 
 
 func romper_guardia():

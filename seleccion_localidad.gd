@@ -6,7 +6,7 @@ const LUGARES ={
 		["La Media Torta",""],
 	],
 		"Suba":[
-		["Portal Suba","res://main.tscn"],
+		["Portal Suba","res://combate_portal_suba.tscn"],
 		["Fontanar",""],
 		["Coliseo Tibabuyes",""],
 	],
@@ -84,7 +84,7 @@ const LUGARES ={
 		["Theatron ",""],
 	],
 		"La Candelaria":[
-		["Chorro de Quevedo",""],
+		["Chorro de Quevedo","res://combate_chorro_quevedo.tscn"],
 		["Plaza de Bolivar",""],
 		["Egipto",""],
 	],
@@ -150,10 +150,9 @@ func mostrar_lugares(lista):
 
 func ir_a(i):
 	var lugar = lugares_actuales[i]
-	var juego = get_node_or_null("/root/Juego")
-	if juego:
-		juego.lugar = lugar[0]
-	get_tree().change_scene_to_file(lugar[1])
+	Juego.lugar = lugar[0]
+	Juego.escena_destino = lugar[1]
+	get_tree().change_scene_to_file("res://pantalla_carga.tscn")
 
 
 func poner(cancion):

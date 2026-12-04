@@ -7,20 +7,24 @@ extends Control
 
 const CONTROLES_P1 = [
 	["MOVER", "W A S D"],
-	["GOLPEAR", "X"],
-	["BLOQUEAR", "C"],
-	["CORRER", "V"],
-	["OBJETO 1", "R"],
-	["OBJETO 2", "T"],
+	["GOLPEAR", "J"],
+	["BLOQUEAR", "K"],
+	["CORRER", "SHIFT"],
+	["HECHIZO", "L"],
+	["DASH", "ESPACIO"],
+	["OBJETO 1", "O"],
+	["OBJETO 2", "P"],
 ]
 
 const CONTROLES_P2 = [
-	["MOVER", "FLECHAS"],
-	["GOLPEAR", "K"],
-	["BLOQUEAR", "Ñ"],
-	["CORRER", "L"],
-	["OBJETO 1", "O"],
-	["OBJETO 2", "P"],
+	["MOVER", "JOYSTICK"],
+	["GOLPEAR", "CUADRADO"],
+	["BLOQUEAR", "R1"],
+	["CORRER", "R2(GATILLO DERECHO)"],
+	["HECHIZO", "CIRCULO"],
+	["DASH", "EQUIS"],
+	["OBJETO 1", "FLECHA DERECHA"],
+	["OBJETO 2", "FLECHA IZQUIERDA"],
 ]
 
 # ================= COLORES =================
@@ -51,7 +55,7 @@ const COLOR_ITEM = {
 @export var alto_vida = 22.0
 @export var sesgo = 14.0                 # qué tan inclinadas son las barras
 @export var largo_energia = 240.0
-@export var alto_energia = 8.0
+@export var alto_energia = 10.0
 @export var radio_retrato = 28.0
 @export var lado_ranura = 52.0
 @export var color_p1 = Color("FFC72C")
@@ -70,8 +74,10 @@ var iconos = {}       # se cargan una sola vez y se guardan aquí
 
 # Lo que se muestra de cada lado (va persiguiendo a los valores reales)
 var lados = {
-	1: {"primera": true, "suave": 0.0, "rastro": 0.0, "espera": 0.0, "ultima": 0.0, "energia": 0.0},
-	2: {"primera": true, "suave": 0.0, "rastro": 0.0, "espera": 0.0, "ultima": 0.0, "energia": 0.0},
+	1: {"primera": true, "suave": 0.0, "rastro": 0.0, "espera": 0.0, "ultima": 0.0, "energia": 0.0,
+		"energia_real": 0.0, "rastro_e": 0.0, "espera_e": 0.0, "brillo": 0.0, "fallo": 0.0},
+	2: {"primera": true, "suave": 0.0, "rastro": 0.0, "espera": 0.0, "ultima": 0.0, "energia": 0.0,
+		"energia_real": 0.0, "rastro_e": 0.0, "espera_e": 0.0, "brillo": 0.0, "fallo": 0.0},
 }
 
 @onready var fuente = ThemeDB.fallback_font
@@ -136,11 +142,27 @@ func _process(delta):
 		else:
 			d.rastro = v
 
+		# Barra de poder (poder.gd): se llena peleando y se gasta con los poderes
 		var pj = jugador1 if lado == 1 else jugador2
 		var e = 0.0
+		var po = null
 		if pj != null and pj.get("emputez") != null:
 			e = float(pj.emputez)
+			po = pj.get("poder")
+		if e > d.energia_real + 0.01:
+			d.brillo = 0.25                      # destello blanco cuando sube
+		if e < d.energia_real - 0.01:
+			d.espera_e = 0.3                     # estela que muestra lo que se gastó
+		d.energia_real = e
+		d.brillo = maxf(d.brillo - delta, 0.0)
 		d.energia = lerpf(d.energia, e, minf(1.0, 10.0 * delta))
+		if d.rastro_e > e:
+			d.espera_e -= delta
+			if d.espera_e <= 0.0:
+				d.rastro_e = move_toward(d.rastro_e, e, ENERGIA_MAX * 0.9 * delta)
+		else:
+			d.rastro_e = e
+		d.fallo = po.aviso_fallo if po != null else 0.0   # parpadeo rojo si no alcanza
 	queue_redraw()
 
 
@@ -216,13 +238,39 @@ func dibujar_lado(lado):
 			var px = (x + largo_vida - 10 - i * 18) if izq else (x + 10 + i * 18)
 			rombo(Vector2(px, yn - 6), 6, AMARILLO if i < ganadas else Color(0, 0, 0, 0.6))
 
-	# --- Barra de energía (debajo) ---
+	# --- Barra de poder (debajo): 4 bloques de 25, como las barritas de SF y MK ---
 	var y2 = y + alto_vida + 7
 	var xe = x + 10 if izq else x + largo_vida - 10 - largo_energia
-	draw_colored_polygon(forma(xe - 2, y2 - 2, largo_energia + 4, alto_energia + 4, izq, 6), Color.BLACK)
-	draw_colored_polygon(forma(xe, y2, largo_energia, alto_energia, izq, 5), CHASIS)
 	var fe = clampf(d.energia / ENERGIA_MAX, 0.0, 1.0)
-	tramo(xe, y2, largo_energia, alto_energia, fe, NARANJA if fe >= 1.0 else AZUL, izq, 5)
+	var lleno = d.energia_real >= ENERGIA_MAX - 0.5
+	var pulso = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * 9.0)
+	var fondo = CHASIS
+	if d.fallo > 0.0 and int(d.fallo * 20.0) % 2 == 0:
+		fondo = Color(0.8, 0.12, 0.12, 0.95)         # no alcanza el poder
+	draw_colored_polygon(forma(xe - 2, y2 - 2, largo_energia + 4, alto_energia + 4, izq, 6), Color.BLACK)
+	draw_colored_polygon(forma(xe, y2, largo_energia, alto_energia, izq, 5), fondo)
+	tramo(xe, y2, largo_energia, alto_energia, clampf(d.rastro_e / ENERGIA_MAX, 0.0, 1.0),
+		Color(1, 1, 1, 0.75), izq, 5)                                       # estela de lo gastado
+	var color_e = NARANJA.lerp(AMARILLO, pulso) if lleno else AZUL
+	tramo(xe, y2, largo_energia, alto_energia, fe, color_e, izq, 5)
+	tramo(xe, y2 + 1, largo_energia, 3, fe, Color(1, 1, 1, 0.3), izq, 5)    # brillo
+	if d.brillo > 0.0:
+		tramo(xe, y2, largo_energia, alto_energia, fe, Color(1, 1, 1, d.brillo * 2.2), izq, 5)
+	for k in range(1, 4):                                                   # separadores de bloque
+		var u = k / 4.0
+		var a = xe + 5.0 + (largo_energia - 5.0) * u
+		var b = xe + (largo_energia - 5.0) * u
+		if not izq:
+			a = xe + (largo_energia - 5.0) * u
+			b = xe + 5.0 + (largo_energia - 5.0) * u
+		draw_line(Vector2(a, y2), Vector2(b, y2 + alto_energia), Color(0, 0, 0, 0.9), 2.0)
+	var rotulo = "CARGADO" if lleno else "PODER " + str(int(d.energia_real / 25.0)) + "/4"
+	var color_r = color_e if lleno else Color(1, 1, 1, 0.8)
+	if izq:
+		texto(Vector2(xe + largo_energia + 12, y2 + alto_energia), rotulo, 12, color_r)
+	else:
+		texto(Vector2(xe - 12 - 90, y2 + alto_energia), rotulo, 12, color_r,
+			HORIZONTAL_ALIGNMENT_RIGHT, 90.0)
 
 
 func color_vida(fraccion):
@@ -290,7 +338,7 @@ func dibujar_ranuras():
 					draw_string(fuente, Vector2(x + 4, y + lado_ranura - 9),
 						str(tipo).substr(0, 5).to_upper(), HORIZONTAL_ALIGNMENT_CENTER,
 						lado_ranura - 8, 11, Color.BLACK)
-			texto(Vector2(x + (lado_ranura - 16 if izq else 6), y + 15),
+			texto(Vector2(x + (lado_ranura - 16 if izq else 6.0), y + 15),
 				letra_de(el_inv, i), 13, Color.WHITE if lleno else APAGADO)
 
 

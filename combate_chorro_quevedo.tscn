@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://c7qxk4rm2vchq"]
+
+[ext_resource type="PackedScene" uid="uid://dgphakvfvbwlg" path="res://hud_juego.tscn" id="1_cegan"]
+[ext_resource type="Script" uid="uid://cdh6t7pgjt6gc" path="res://dibujo.gd" id="2_d13ii"]
+[ext_resource type="Script" uid="uid://ddudhcldqdykp" path="res://consumible.gd" id="2_yaehf"]
+[ext_resource type="PackedScene" uid="uid://cta6sleod1bvq" path="res://personaje1.tscn" id="4_cegan"]
+[ext_resource type="Script" uid="uid://bedyj56pipani" path="res://partida.gd" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cjbpq2tkdqkuo" path="res://menu_pausa.tscn" id="11_2cqfq"]
+[ext_resource type="Script" uid="uid://osphsfcsjqqm" path="res://cuenta_atras.gd" id="20_82xsv"]
+[ext_resource type="Script" uid="uid://f357vglbvxec" path="res://sonido.gd" id="21_getpj"]
+[ext_resource type="Script" uid="uid://chdkyrkytxyty" path="res://destello.gd" id="22_d13ii"]
+[ext_resource type="Script" uid="uid://ci6yqha8bh2cx" path="res://muerte.gd" id="23_1u8w0"]
+[ext_resource type="PackedScene" uid="uid://dwih1ykkb57aj" path="res://camara_combate.tscn" id="24_1u8w0"]
+[ext_resource type="FontFile" uid="uid://c0u24elkd4a8u" path="res://Anton-Regular.ttf" id="27_htxhm"]
+[ext_resource type="PackedScene" uid="uid://cotoh0pxtjsdf" path="res://personaje_chito.tscn" id="99_chito"]
+[ext_resource type="PackedScene" uid="uid://d3chrq9kv0w2n" path="res://arenas/chorro_quevedo.tscn" id="99_portal"]
+
+[sub_resource type="ProceduralSkyMaterial" id="CieloMat"]
+sky_top_color = Color(0.18039216, 0.2901961, 0.41960785, 1)
+sky_horizon_color = Color(0.9098039, 0.58431375, 0.3529412, 1)
+ground_bottom_color = Color(0.101960786, 0.101960786, 0.12156863, 1)
+ground_horizon_color = Color(0.22745098, 0.22745098, 0.25882354, 1)
+
+[sub_resource type="Sky" id="Cielo"]
+sky_material = SubResource("CieloMat")
+
+[sub_resource type="Environment" id="Entorno"]
+background_mode = 2
+sky = SubResource("Cielo")
+ambient_light_source = 3
+tonemap_mode = 3
+tonemap_white = 6.0
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.7882353, 0.5411765, 0.36862746, 1)
+fog_density = 0.008
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.15
+
+[sub_resource type="BoxMesh" id="CajaMalla"]
+
+[sub_resource type="StandardMaterial3D" id="CajaMat"]
+albedo_color = Color(0.85, 0.55, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="CajaForma"]
+
+[node name="Main" type="Node3D" unique_id=187010590]
+
+[node name="HUDJuego" parent="." unique_id=405084683 instance=ExtResource("1_cegan")]
+
+[node name="Dibujo" type="Control" parent="HUDJuego" unique_id=322820553]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_d13ii")
+fuente_hud = ExtResource("27_htxhm")
+carpeta_iconos = "res://Animaciones y Personajes/"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1841830440]
+environment = SubResource("Entorno")
+
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=1911853749]
+transform = Transform3D(-0.7071065, -0.21850796, 0.67249835, 0, 0.95105624, 0.3090169, -0.7071065, 0.21850796, -0.67249835, 0, 6, 0)
+light_color = Color(1, 0.6901961, 0.41568628, 1)
+light_energy = 1.4
+shadow_enabled = true
+
+[node name="Cajas" type="Node3D" parent="." unique_id=385938072]
+
+[node name="Empanada" type="Area3D" parent="Cajas" unique_id=1619120102 groups=["interactivos"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -4)
+script = ExtResource("2_yaehf")
+tipo = "empanada"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Empanada" unique_id=1164016653]
+mesh = SubResource("CajaMalla")
+surface_material_override/0 = SubResource("CajaMat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Empanada" unique_id=1638154835]
+shape = SubResource("CajaForma")
+
+[node name="Yox" type="Area3D" parent="Cajas" unique_id=2088666963 groups=["interactivos"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3839626, 0.5, 1.6527243)
+script = ExtResource("2_yaehf")
+tipo = "yox"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Yox" unique_id=555286981]
+mesh = SubResource("CajaMalla")
+surface_material_override/0 = SubResource("CajaMat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Yox" unique_id=1853374285]
+shape = SubResource("CajaForma")
+
+[node name="Mieltertos" type="Area3D" parent="Cajas" unique_id=2028983593 groups=["interactivos"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -2)
+script = ExtResource("2_yaehf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Mieltertos" unique_id=288967914]
+mesh = SubResource("CajaMalla")
+surface_material_override/0 = SubResource("CajaMat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Mieltertos" unique_id=701891069]
+shape = SubResource("CajaForma")
+
+[node name="Refajo" type="Area3D" parent="Cajas" unique_id=1402766199 groups=["interactivos"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 3)
+script = ExtResource("2_yaehf")
+tipo = "refajo"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Refajo" unique_id=109358859]
+mesh = SubResource("CajaMalla")
+surface_material_override/0 = SubResource("CajaMat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Refajo" unique_id=656420938]
+shape = SubResource("CajaForma")
+
+[node name="Personaje" parent="." unique_id=21036145 node_paths=PackedStringArray("rival") groups=["jugador1"] instance=ExtResource("4_cegan")]
+rival = NodePath("../Personaje2")
+
+[node name="Personaje2" parent="." unique_id=1763823308 node_paths=PackedStringArray("rival") groups=["jugador2"] instance=ExtResource("99_chito")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+sufijo = "_p2"
+rival = NodePath("../Personaje")
+
+[node name="Partida" type="Node" parent="." unique_id=831420112]
+script = ExtResource("6_7mycd")
+
+[node name="MenuPausa" parent="." unique_id=955633611 instance=ExtResource("11_2cqfq")]
+
+[node name="CuentaAtras" type="CanvasLayer" parent="." unique_id=791936807]
+script = ExtResource("20_82xsv")
+
+[node name="Sonido" type="Node" parent="." unique_id=1287388228]
+script = ExtResource("21_getpj")
+
+[node name="Destello" type="Node" parent="." unique_id=104942523]
+script = ExtResource("22_d13ii")
+
+[node name="Muerte" type="Node" parent="." unique_id=321148662]
+script = ExtResource("23_1u8w0")
+
+[node name="CamaraCombate" parent="." unique_id=1522905017 instance=ExtResource("24_1u8w0")]
+fov = 55.0
+
+[node name="ChorroQuevedo" parent="." instance=ExtResource("99_portal")]
+

@@ -20,6 +20,13 @@ extends Node
 @export var danio: Array[int] = [8, 8, 20]
 @export var fuerza: Array[float] = [4.0, 4.0, 10.0]
 
+# ---- poder (ver poder.gd): los hechizos gastan la barra de abajo de la vida ----
+@export var costo: Array[float] = [10.0, 10.0, 30.0]   # un costo por hechizo de la cadena
+@export var danio_cargado = 1.6          # multiplicador del hechizo 3 con la barra llena
+@export var escala_cargado = 1.5
+
+var cargado = false
+
 @export var altura_salida = 1.2
 @export var adelanto_salida = 0.9
 
@@ -69,6 +76,15 @@ func intentar():
 	var g = pj.get_node_or_null("Golpe")
 	if g != null and g.esta_golpeando:
 		return
+	# ¿Alcanza la barra de poder para el siguiente hechizo de la cadena?
+	var poder = pj.get("poder")
+	if poder != null:
+		var siguiente = paso + 1
+		if siguiente > animaciones.size():
+			siguiente = 1
+		if not poder.puede(costo[siguiente - 1]):
+			poder.avisar_fallo()
+			return
 	lanzar()
 
 
@@ -77,6 +93,15 @@ func lanzar():
 	if paso > animaciones.size():
 		paso = 1
 	var i = paso - 1
+	cargado = false
+	var poder = pj.get("poder")
+	if poder != null:
+		# El último hechizo con la barra llena sale CARGADO: gasta todo, más fuerte y rompe guardia
+		if i == animaciones.size() - 1 and poder.esta_lleno():
+			cargado = true
+			poder.gastar_todo()
+		else:
+			poder.gastar(costo[i])
 	var vel = maxf(velocidad_hechizo[i], 0.1)
 	reloj = maxi(int(cuadros_total[i] / vel), 2)
 	cuadro_salida = maxi(reloj - int(cuadros_salida[i] / vel), 0)
@@ -97,14 +122,16 @@ func soltar():
 	var p = proyectil.instantiate()
 	p.duenio = pj
 	p.velocidad = velocidad[i]
-	p.escala_fuego = escala[i]
-	p.radio = radio_golpe[i]
+	p.escala_fuego = escala[i] * (escala_cargado if cargado else 1.0)
+	p.radio = radio_golpe[i] * (1.3 if cargado else 1.0)
 	p.datos = {
-		"danio": danio[i],
+		"danio": int(danio[i] * (danio_cargado if cargado else 1.0)),
+		"imparable": cargado,
 		"empuje": fuerza[i],
 		"aturdimiento": 20 if paso < 3 else 40,
 		"reaccion": "GolpeCuerpo/mixamo_com" if paso < 3 else "Volar/mixamo_com",
 		"alzado": 0.0 if paso < 3 else 7.0,
+		"distancia": true,
 	}
 	pj.get_tree().current_scene.add_child(p)
 	p.global_transform = pj.global_transform
@@ -114,6 +141,7 @@ func soltar():
 
 
 func cancelar():
+	cargado = false
 	reloj = 0
 	reloj_cadena = 0
 	paso = 0
