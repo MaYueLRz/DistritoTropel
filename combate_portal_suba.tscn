@@ -48,6 +48,13 @@ albedo_color = Color(0.85, 0.55, 0.25, 1)
 
 [sub_resource type="BoxShape3D" id="CajaForma"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_5ogvd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uj61s"]
+albedo_color = Color(0.85, 0.55, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ns5j"]
+
 [node name="Main" type="Node3D" unique_id=187010590]
 
 [node name="HUDJuego" parent="." unique_id=405084683 instance=ExtResource("1_cegan")]
@@ -118,6 +125,18 @@ surface_material_override/0 = SubResource("CajaMat")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Refajo" unique_id=656420938]
 shape = SubResource("CajaForma")
+
+[node name="Vive100" type="Area3D" parent="Cajas" unique_id=599460908 groups=["interactivos"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -2)
+script = ExtResource("2_yaehf")
+tipo = "vive100"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cajas/Vive100" unique_id=601911897]
+mesh = SubResource("BoxMesh_5ogvd")
+surface_material_override/0 = SubResource("StandardMaterial3D_uj61s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cajas/Vive100" unique_id=766587598]
+shape = SubResource("BoxShape3D_3ns5j")
 
 [node name="Personaje" parent="." unique_id=21036145 node_paths=PackedStringArray("rival") groups=["jugador1"] instance=ExtResource("4_cegan")]
 rival = NodePath("../Personaje2")

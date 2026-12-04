@@ -8,6 +8,7 @@ const MAXIMO = 2
 @export var tecla_1 = "usar_1"
 @export var tecla_2 = "usar_2"
 
+
 @onready var pj = get_parent()
 @onready var salud = pj.get_node_or_null("Salud")
 
@@ -19,6 +20,7 @@ func _physics_process(_delta):
 		usar(0)
 	if Input.is_action_just_pressed(tecla_2):
 		usar(1)
+
 
 
 func guardar(tipo):
@@ -63,3 +65,9 @@ func aplicar(tipo):
 		"empanada":
 			pj.multiplicador *= 1.2
 			print("  +20 % de velocidad · ahora x", pj.multiplicador)
+		"vive100":
+			if pj.poder == null:
+				print("  sin barra de poder")
+				return
+			pj.poder.ganar(50.0)
+			print("  +25 de energía · ahora ", pj.poder.energia)

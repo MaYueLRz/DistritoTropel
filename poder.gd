@@ -24,10 +24,10 @@ const BLOQUE = 25.0
 @export var conserva_ronda = 0.5          # fracción que pasa a la ronda siguiente
 
 # ----- cuánto se gana -----
-@export var gana_pegar = 3.0              # al conectar un golpe: base + danio * factor
+@export var gana_pegar = 2.0              # al conectar un golpe: base + danio * factor
 @export var gana_pegar_danio = 0.3
 @export var gana_pegar_bloqueado = 2.0    # si el rival se tapó
-@export var gana_recibir = 2.0            # al recibirlo: base + danio * factor (remontada)
+@export var gana_recibir = 5.0            # al recibirlo: base + danio * factor (remontada)
 @export var gana_recibir_danio = 0.4
 @export var gana_bloquear = 2.0           # al tapar un golpe
 
