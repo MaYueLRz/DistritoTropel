@@ -6,3 +6,6 @@ asfalto*.jpg         : Asphalt 02 - https://polyhaven.com/a/asphalt_02
 concreto_paneles*.jpg: Concrete Panels - https://polyhaven.com/a/concrete_panels
 pasto.jpg            : Leafy Grass - https://polyhaven.com/a/leafy_grass
 lamina_ondulada*.jpg : Corrugated Iron - https://polyhaven.com/a/corrugated_iron
+corteza.jpg      : Eucalyptus Bark - https://polyhaven.com/a/eucalyptus_bark
+corteza_clara.jpg: Bark Platanus - https://polyhaven.com/a/bark_platanus
+palma_tronco.jpg : Palm Tree Bark - https://polyhaven.com/a/palm_tree_bark

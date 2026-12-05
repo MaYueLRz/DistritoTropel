@@ -1551,7 +1551,7 @@ _surfaces = [{
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3p4yi"]
 albedo_texture = ExtResource("27_wn0vu")
-uv1_scale = Vector3(2, 1, 1)
+uv1_scale = Vector3(2, 4, 1)
 texture_filter = 5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2mlp3"]
@@ -1642,7 +1642,7 @@ buffer = PackedFloat32Array(0.08751773, 0, 1.1757796, -32.9, 0, 1.1790322, 0, 0.
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ydij"]
 albedo_texture = ExtResource("30_xw3e8")
-uv1_scale = Vector3(2, 1, 1)
+uv1_scale = Vector3(2, 4, 1)
 texture_filter = 5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1gkab"]
