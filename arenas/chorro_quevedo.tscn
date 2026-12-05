@@ -2033,10 +2033,6 @@ mesh = SubResource("ArrayMesh_4cqpb")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_2uikw")
 
-[node name="Junta2" type="MeshInstance3D" parent="Suelo" unique_id=1425772519]
-cast_shadow = 0
-mesh = SubResource("ArrayMesh_adpk1")
-
 [node name="Junta3" type="MeshInstance3D" parent="Suelo" unique_id=1799263646]
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_soilp")
@@ -2315,9 +2311,6 @@ multimesh = SubResource("MultiMesh_5i8wa")
 
 [node name="Arboles_sauce" type="MultiMeshInstance3D" parent="Verde" unique_id=1510555260]
 multimesh = SubResource("MultiMesh_xcd1o")
-
-[node name="Arboles_eucalipto" type="MultiMeshInstance3D" parent="Verde" unique_id=1254747634]
-multimesh = SubResource("MultiMesh_2e6pt")
 
 [node name="Banderas" type="Node3D" parent="." unique_id=1332824284]
 
@@ -2745,7 +2738,3 @@ mesh = SubResource("PlaneMesh_gu0ro")
 
 [node name="Horizonte" type="Node3D" parent="." unique_id=261929334]
 
-[node name="Cerros" type="MeshInstance3D" parent="Horizonte" unique_id=920666028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 95, 0)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_6xfps")
