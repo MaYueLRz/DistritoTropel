@@ -1,0 +1,8 @@
+Texturas de terceros del Portal de Suba (v4) - Poly Haven, licencia CC0
+----------------------------------------------------------------------
+adoquin_arcilla*.jpg : Red Brick Pavers - https://polyhaven.com/a/red_brick_pavers
+adoquin_gris*.jpg    : Concrete Pavers - https://polyhaven.com/a/concrete_pavers
+asfalto*.jpg         : Asphalt 02 - https://polyhaven.com/a/asphalt_02
+concreto_paneles*.jpg: Concrete Panels - https://polyhaven.com/a/concrete_panels
+pasto.jpg            : Leafy Grass - https://polyhaven.com/a/leafy_grass
+lamina_ondulada*.jpg : Corrugated Iron - https://polyhaven.com/a/corrugated_iron
