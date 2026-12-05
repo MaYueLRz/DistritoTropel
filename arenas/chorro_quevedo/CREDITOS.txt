@@ -1,0 +1,8 @@
+Texturas de terceros usadas en esta arena (todas Poly Haven, licencia CC0)
+-----------------------------------------------------------------------
+empedrado*.jpg   : Cobblestone Floor 001 (Rob Tuytel) - https://polyhaven.com/a/cobblestone_floor_001
+anillo_piedra.jpg: Precast Stone Paving - https://polyhaven.com/a/precast_stone_paving
+sillar*.jpg      : Large Sandstone Blocks - https://polyhaven.com/a/large_sandstone_blocks
+pared_encalada*.jpg: White Plaster Rough 01 - https://polyhaven.com/a/white_plaster_rough_01
+teja*.jpg        : Clay Roof Tiles 02 - https://polyhaven.com/a/clay_roof_tiles_02
+madera*.jpg      : Brown Planks 09 - https://polyhaven.com/a/brown_planks_09
